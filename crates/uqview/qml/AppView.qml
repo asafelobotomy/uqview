@@ -18,6 +18,8 @@ Item {
     readonly property int index: backend.index
     readonly property string path: index >= 0 && index < files.length ? files[index] : ""
     readonly property var info: path !== "" ? JSON.parse(backend.info(path)) : ({})
+    // A PDF shows in its own view (PdfView) with its own bar.
+    readonly property bool isPdf: L.isPdf(path)
     readonly property bool chrome: !fullscreen || reveal.active
     // Mark up is open with marks not yet saved: closing this tab or the window asks first.
     readonly property bool unsaved: marking && markup.dirty
@@ -44,7 +46,7 @@ Item {
             backend.trash(path);
     }
     function startMarkup() {
-        if (path !== "" && !viewer.failed)
+        if (path !== "" && !isPdf && !viewer.failed)
             marking = true;
     }
     // Save the marks as Mark up's Save would; true when they were saved (Mark up then closes).
@@ -78,6 +80,10 @@ Item {
     Keys.onPressed: function (ev) {
         if (marking)
             return;
+        if (isPdf && pdf.item && pdf.item.handleKey(ev)) {
+            ev.accepted = true;
+            return;
+        }
         var k = ev.key, mods = ev.modifiers & ~Qt.KeypadModifier;
         if (k === Qt.Key_Right || k === Qt.Key_PageDown || k === Qt.Key_Space)
             go(1);
@@ -134,124 +140,16 @@ Item {
     }
 
     // ---- Top bar
-    Rectangle {
+    TopBar {
         id: bar
         z: 2
+        app: app
+        viewer: viewer
         anchors.left: parent.left
         anchors.right: parent.right
         y: app.chrome ? 0 : -height
         Behavior on y { NumberAnimation { duration: Theme.motionBase; easing.type: Theme.easing } }
-        height: Theme.barHeight
-        color: Theme.surface
-        visible: !app.marking
-        Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.border }
-
-        RowLayout {
-            anchors.fill: parent
-            anchors.leftMargin: Theme.gap
-            anchors.rightMargin: Theme.gap
-            spacing: 2
-
-            IconButton { iconName: "go-previous"; tip: "Previous"; shortcut: "←"; enabled: app.files.length > 1; onClicked: app.go(-1) }
-            IconButton { iconName: "go-next"; tip: "Next"; shortcut: "→"; enabled: app.files.length > 1; onClicked: app.go(1) }
-            ColumnLayout {
-                Layout.leftMargin: 8
-                Layout.fillWidth: true
-                spacing: 0
-                QQC2.Label {
-                    Layout.fillWidth: true
-                    text: app.path !== "" ? L.baseName(app.path) : "uQview"
-                    color: Theme.text
-                    font.family: Theme.fontUi
-                    font.pointSize: Theme.bodySize
-                    font.bold: true
-                    elide: Text.ElideMiddle
-                    textFormat: Text.PlainText
-                }
-                QQC2.Label {
-                    Layout.fillWidth: true
-                    visible: text !== ""
-                    text: [L.counter(app.index, app.files.length), L.dims(app.info), app.info.size || ""].filter(function (s) { return s !== ""; }).join("  ·  ")
-                    color: Theme.textMuted
-                    font.family: Theme.fontUi
-                    font.pointSize: Theme.smallSize
-                    elide: Text.ElideRight
-                    textFormat: Text.PlainText
-                }
-            }
-            IconButton { iconName: "zoom-out"; tip: "Zoom out"; shortcut: "−"; enabled: app.path !== ""; onClicked: viewer.zoomStep(-1) }
-            IconButton {
-                text: L.percent(viewer.scale)
-                showText: true
-                tip: "Fit to the window"
-                enabled: app.path !== ""
-                implicitWidth: 64
-                onClicked: viewer.zoomed ? viewer.fitToView() : viewer.actualSize()
-                QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.text: viewer.zoomed ? "Fit to the window (F)" : "Actual size (1)"
-                QQC2.ToolTip.delay: 500
-            }
-            IconButton { iconName: "zoom-in"; tip: "Zoom in"; shortcut: "+"; enabled: app.path !== ""; onClicked: viewer.zoomStep(1) }
-            IconButton { iconName: "object-rotate-left"; tip: "Rotate left"; shortcut: "Shift+R"; enabled: app.path !== ""; onClicked: viewer.rotate(-90) }
-            IconButton { iconName: "object-rotate-right"; tip: "Rotate right"; shortcut: "R"; enabled: app.path !== ""; onClicked: viewer.rotate(90) }
-            Rectangle { width: 1; height: 22; color: Theme.border; Layout.leftMargin: 6; Layout.rightMargin: 6 }
-            IconButton {
-                iconName: "document-edit"
-                text: "Mark up"
-                primary: true
-                tip: "Mark up"
-                shortcut: "M"
-                enabled: app.path !== "" && !viewer.failed
-                onClicked: app.startMarkup()
-            }
-            IconButton {
-                iconName: "preferences-desktop-wallpaper"
-                tip: "Set as wallpaper"
-                visible: app.backend.canSetWallpaper
-                enabled: app.path !== "" && !viewer.failed
-                onClicked: app.backend.setWallpaper(app.path)
-            }
-            IconButton { iconName: "edit-copy"; tip: "Copy"; shortcut: "Ctrl+C"; enabled: app.path !== ""; onClicked: app.backend.copyImage(app.path) }
-            IconButton { iconName: "user-trash"; tip: "Move to the trash"; shortcut: "Del"; enabled: app.path !== ""; onClicked: app.trashCurrent() }
-            IconButton { iconName: "documentinfo"; tip: "Details"; shortcut: "I"; checkable: true; checked: app.showInfo; onClicked: app.showInfo = !app.showInfo }
-            IconButton {
-                iconName: "application-menu"
-                tip: "More"
-                onClicked: more.open()
-                QQC2.Menu {
-                    id: more
-                    y: parent.height
-                    QQC2.MenuItem { text: "Open…"; onTriggered: app.openRequested() }
-                    QQC2.MenuItem { text: "Show in folder"; enabled: app.path !== ""; onTriggered: app.backend.showInFolder(app.path) }
-                    QQC2.MenuItem { text: app.fullscreen ? "Leave full screen" : "Full screen"; onTriggered: app.fullscreenToggled() }
-                    QQC2.MenuSeparator {}
-                    QQC2.MenuItem {
-                        text: "Sort by name"
-                        checkable: true
-                        checked: app.cfg.sort === "name"
-                        onTriggered: app.backend.configSet("sort", "name")
-                    }
-                    QQC2.MenuItem {
-                        text: "Sort by date"
-                        checkable: true
-                        checked: app.cfg.sort === "date"
-                        onTriggered: app.backend.configSet("sort", "date")
-                    }
-                    QQC2.MenuItem {
-                        text: "Sort by size"
-                        checkable: true
-                        checked: app.cfg.sort === "size"
-                        onTriggered: app.backend.configSet("sort", "size")
-                    }
-                    QQC2.MenuItem {
-                        text: "Show thumbnails"
-                        checkable: true
-                        checked: app.cfg.show_thumbnails !== false
-                        onTriggered: app.backend.configSet("show_thumbnails", checked ? "on" : "off")
-                    }
-                }
-            }
-        }
+        visible: !app.marking && !app.isPdf
     }
 
     // ---- The picture, the strip and the details
@@ -261,6 +159,7 @@ Item {
         anchors.left: parent.left
         anchors.right: infoPanel.visible ? infoPanel.left : parent.right
         anchors.bottom: app.fullscreen || !strip.visible ? parent.bottom : strip.top
+        visible: !app.isPdf
 
         Viewer {
             id: viewer
@@ -268,7 +167,7 @@ Item {
             // Under Mark up it neither takes the pointer nor needs to draw.
             enabled: !app.marking
             visible: !app.marking
-            path: app.path
+            path: app.isPdf ? "" : app.path
             info: app.info
             nextPath: app.files.length > 1 ? app.files[(app.index + 1) % app.files.length] : ""
             prevPath: app.files.length > 2 ? app.files[(app.index + app.files.length - 1) % app.files.length] : ""
@@ -355,8 +254,8 @@ Item {
         y: app.chrome ? app.height - height : app.height
         Behavior on y { NumberAnimation { duration: Theme.motionBase; easing.type: Theme.easing } }
         height: implicitHeight
-        visible: app.cfg.show_thumbnails !== false && app.files.length > 1 && !app.marking
-        files: app.files
+        visible: app.cfg.show_thumbnails !== false && app.files.length > 1 && !app.marking && !app.isPdf
+        files: app.isPdf ? [] : app.files
         current: app.index
         onPicked: function (i) { app.goTo(i); }
     }
@@ -368,10 +267,29 @@ Item {
         anchors.bottom: parent.bottom
         anchors.right: parent.right
         width: implicitWidth
-        visible: app.showInfo && app.path !== "" && !app.marking
+        visible: app.showInfo && app.path !== "" && !app.marking && !app.isPdf
         info: app.info
         zoom: viewer.scale
         onShowInFolder: app.backend.showInFolder(app.path)
+    }
+
+    Loader {
+        id: pdf
+        anchors.fill: parent
+        active: app.isPdf
+        sourceComponent: PdfView {
+            path: app.path
+            info: app.info
+            fullscreen: app.fullscreen
+            fileCount: app.files.length
+            onOpenRequested: app.openRequested()
+            onFullscreenToggled: app.fullscreenToggled()
+            onQuitRequested: app.quitRequested()
+            onStepRequested: function (dir) { app.go(dir); }
+            onTrashRequested: app.trashCurrent()
+            onShowInFolder: app.backend.showInFolder(app.path)
+            onNotice: function (kind, text) { toast.show(kind, text); }
+        }
     }
 
     Markup {

@@ -33,8 +33,9 @@ SettingsPage {
                 page.apply(result);
         });
     }
-    function makeDefault() {
-        page.ctx.command.run("default-set", [], result => {
+    // `kind` is "pictures" or "pdf".
+    function makeDefault(kind) {
+        page.ctx.command.run(kind === "pdf" ? "default-set-pdf" : "default-set", [], result => {
             if (page.dead)
                 return;
             page.failure = Logic.problem(result);
@@ -67,7 +68,7 @@ SettingsPage {
         iconName: "uqview"
 
         SettingsCard {
-            title: "Pictures"
+            title: "Open with uQview"
             iconName: "image-x-generic"
             wide: true
             SettingRow {
@@ -75,13 +76,27 @@ SettingsPage {
                 label: "Open pictures with uQview"
                 highlight: page.highlight
                 UqLabel {
-                    text: page.defaults === undefined ? "Checking…" : Logic.defaultLine(page.defaults)
+                    text: page.defaults === undefined ? "Checking…" : Logic.defaultLine(page.defaults, false)
                     opacity: 0.75
                 }
                 QQC2.Button {
                     text: "Make uQview the default"
                     visible: page.defaults !== undefined && page.defaults !== null && !page.defaults.isDefault
-                    onClicked: page.makeDefault()
+                    onClicked: page.makeDefault("pictures")
+                }
+            }
+            SettingRow {
+                settingId: "default_pdf"
+                label: "Open PDFs with uQview"
+                highlight: page.highlight
+                UqLabel {
+                    text: page.defaults === undefined ? "Checking…" : Logic.defaultLine(page.defaults, true)
+                    opacity: 0.75
+                }
+                QQC2.Button {
+                    text: "Make uQview the default"
+                    visible: page.defaults !== undefined && page.defaults !== null && !page.defaults.pdf
+                    onClicked: page.makeDefault("pdf")
                 }
             }
         }

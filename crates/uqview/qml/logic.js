@@ -88,6 +88,11 @@ function percent(s) {
     return (p < 10 ? p.toFixed(1).replace(/\.0$/, "") : Math.round(p)) + " %";
 }
 
+// Whether a path is a PDF (shown by PdfView, not as a picture).
+function isPdf(p) {
+    return /\.pdf$/i.test(String(p || ""));
+}
+
 // "1920 × 1080"
 function dims(info) {
     return info && info.width > 0 ? info.width + " × " + info.height : "";
@@ -252,4 +257,4 @@ function cycle(i, n, dir) {
 }
 
 if (typeof module !== "undefined")
-    module.exports = { STEPS: STEPS, fitScale: fitScale, stepZoom: stepZoom, zoomAround: zoomAround, clampPos: clampPos, step: step, baseName: baseName, fileUrl: fileUrl, counter: counter, percent: percent, dims: dims, formatDate: formatDate, unit: unit, strokeWidth: strokeWidth, textSize: textSize, badgeSize: badgeSize, TOOLS: TOOLS, toolByKey: toolByKey, nextNumber: nextNumber, begin: begin, extend: extend, worthKeeping: worthKeeping, cropFrom: cropFrom, document: document, afterClose: afterClose, findShown: findShown, cycle: cycle };
+    module.exports = { STEPS: STEPS, fitScale: fitScale, stepZoom: stepZoom, zoomAround: zoomAround, clampPos: clampPos, step: step, baseName: baseName, fileUrl: fileUrl, counter: counter, percent: percent, dims: dims, formatDate: formatDate, unit: unit, strokeWidth: strokeWidth, textSize: textSize, badgeSize: badgeSize, TOOLS: TOOLS, toolByKey: toolByKey, nextNumber: nextNumber, begin: begin, extend: extend, worthKeeping: worthKeeping, cropFrom: cropFrom, document: document, afterClose: afterClose, findShown: findShown, cycle: cycle, isPdf: isPdf };

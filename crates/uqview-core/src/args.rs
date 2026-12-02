@@ -2,12 +2,15 @@
 
 use std::path::PathBuf;
 
+pub use crate::defaults::Kinds;
+
 pub const USAGE: &str = "\
-Usage: uqview [FILE|FOLDER]...        view pictures (a folder opens at its first picture)
+Usage: uqview [FILE|FOLDER]...        view pictures or PDFs (a folder opens at its first picture)
        uqview --markup FILE           open FILE straight in Mark up
        uqview config show [--json]    print the settings
        uqview config set [--json] KEY VALUE
-       uqview default status|set [--json]   is uQview the app pictures open in / make it so
+       uqview default status [--json]       is uQview the app pictures and PDFs open in
+       uqview default set [pictures|pdf] [--json]   make it so (both when neither is named)
        uqview --version | --help
 
 Keys: sort (name|date|size), sort_descending, background (theme|black|checker),
@@ -33,6 +36,7 @@ pub enum Cmd {
     },
     DefaultSet {
         json: bool,
+        kinds: Kinds,
     },
     Version,
     Help,
@@ -99,8 +103,19 @@ fn parse_default(rest: &[String]) -> Result<Cmd, String> {
         .collect();
     match words.as_slice() {
         ["status"] => Ok(Cmd::DefaultStatus { json }),
-        ["set"] => Ok(Cmd::DefaultSet { json }),
-        _ => Err("usage: uqview default status|set [--json]".into()),
+        ["set"] => Ok(Cmd::DefaultSet {
+            json,
+            kinds: Kinds::Both,
+        }),
+        ["set", "pictures"] => Ok(Cmd::DefaultSet {
+            json,
+            kinds: Kinds::Pictures,
+        }),
+        ["set", "pdf"] => Ok(Cmd::DefaultSet {
+            json,
+            kinds: Kinds::Pdf,
+        }),
+        _ => Err("usage: uqview default status|set [pictures|pdf] [--json]".into()),
     }
 }
 
@@ -189,8 +204,19 @@ mod tests {
         assert_eq!(p(&["--version"]), Ok(Cmd::Version));
         assert_eq!(
             p(&["default", "set", "--json"]),
-            Ok(Cmd::DefaultSet { json: true })
+            Ok(Cmd::DefaultSet {
+                json: true,
+                kinds: Kinds::Both
+            })
         );
+        assert_eq!(
+            p(&["default", "set", "pdf"]),
+            Ok(Cmd::DefaultSet {
+                json: false,
+                kinds: Kinds::Pdf
+            })
+        );
+        assert!(p(&["default", "set", "music"]).is_err());
         assert_eq!(
             p(&["default", "status"]),
             Ok(Cmd::DefaultStatus { json: false })

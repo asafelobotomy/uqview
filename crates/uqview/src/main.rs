@@ -46,7 +46,7 @@ fn main() {
         Cmd::ConfigShow { json } => config_show(json),
         Cmd::ConfigSet { json, key, value } => config_set(json, &key, &value),
         Cmd::DefaultStatus { json } => default_status(json),
-        Cmd::DefaultSet { json } => default_set(json),
+        Cmd::DefaultSet { json, kinds } => default_set(json, kinds),
         Cmd::View { paths, markup } => {
             let request = serde_json::json!({
                 "paths": paths.iter().map(|p| uqview_core::folder::absolute(p).to_string_lossy().into_owned()).collect::<Vec<_>>(),
@@ -99,20 +99,32 @@ fn query_default(mime: &str) -> String {
 
 fn default_status(json: bool) {
     let (png, jpeg) = (query_default("image/png"), query_default("image/jpeg"));
+    let pdf = query_default("application/pdf");
     let is = defaults::is_default(&png, &jpeg);
+    let is_pdf = defaults::is_pdf_default(&pdf);
     if json {
-        println!("{}", serde_json::json!({ "default": is, "current": png }));
-    } else if is {
-        println!("uQview opens pictures.");
-    } else if png.is_empty() {
-        println!("No app is set to open pictures.");
+        println!(
+            "{}",
+            serde_json::json!({ "default": is, "current": png, "pdf": is_pdf, "pdf_current": pdf })
+        );
+        return;
+    }
+    println!("{}", opens_line("pictures", is, &png));
+    println!("{}", opens_line("PDFs", is_pdf, &pdf));
+}
+
+fn opens_line(what: &str, is: bool, current: &str) -> String {
+    if is {
+        format!("uQview opens {what}.")
+    } else if current.is_empty() {
+        format!("No app is set to open {what}.")
     } else {
-        println!("{png} opens pictures.");
+        format!("{current} opens {what}.")
     }
 }
 
-fn default_set(json: bool) {
-    let argv = defaults::set_argv();
+fn default_set(json: bool, kinds: defaults::Kinds) {
+    let argv = defaults::set_argv(kinds);
     let ok = std::process::Command::new(&argv[0])
         .args(&argv[1..])
         .stdin(std::process::Stdio::null())
@@ -127,7 +139,14 @@ fn default_set(json: bool) {
     if json {
         println!("{}", serde_json::json!({ "ok": true, "default": true }));
     } else {
-        println!("Pictures now open in uQview.");
+        println!(
+            "{} now open in uQview.",
+            match kinds {
+                defaults::Kinds::Pictures => "Pictures",
+                defaults::Kinds::Pdf => "PDFs",
+                defaults::Kinds::Both => "Pictures and PDFs",
+            }
+        );
     }
 }
 

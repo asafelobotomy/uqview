@@ -3,10 +3,11 @@
 <component type="desktop-application">
   <id>io.github.asafelobotomy.uqview</id>
   <name>uQview</name>
-  <summary>View pictures, mark them up and set them as your wallpaper</summary>
+  <summary>View pictures and PDFs, mark pictures up and set them as your wallpaper</summary>
   <description>
     <p>uQview is a fast picture viewer for the uQ desktop. Pictures open in tabs in one window, in uQ&#x27;s theme.</p>
     <p>Mark up a screenshot with arrows, boxes, text and highlights, then save or copy it, or set any picture as the wallpaper.</p>
+    <p>PDFs open too: scroll through the pages, zoom, find text, jump from the table of contents or a page thumbnail, follow links, and open password-protected files.</p>
   </description>
   <launchable type="desktop-id">io.github.asafelobotomy.uqview.desktop</launchable>
   <icon type="stock">uqview</icon>
@@ -26,11 +27,19 @@
     <keyword>viewer</keyword>
     <keyword>markup</keyword>
     <keyword>wallpaper</keyword>
+    <keyword>pdf</keyword>
+    <keyword>document</keyword>
   </keywords>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <content_rating type="oars-1.1"/>
+  <provides>
+    <mediatype>application/pdf</mediatype>
+  </provides>
   <releases>
+    <release version="0.2.0" date="2026-12-02">
+      <description><p>Opens PDFs: pages, zoom, find, contents, thumbnails, links and passwords. uQview can be the app PDFs open in.</p></description>
+    </release>
     <release version="0.1.6" date="2026-11-22">
       <description><p>Follows uQ's Reduce motion, and uses uQ's shared theme base.</p></description>
     </release>

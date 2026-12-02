@@ -37,18 +37,20 @@ jobs:
       - name: Install the toolchain and Qt 6
         run: |
           pacman -Syu --noconfirm --needed git rust clang base-devel qt6-base qt6-declarative qt6-svg \
-            qt6-imageformats breeze-icons imagemagick
+            qt6-imageformats poppler-qt6 breeze-icons imagemagick
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: cargo clippy -p uqview --all-targets -- -D warnings
       - run: cargo test -p uqview
-      - name: The window starts, loads every QML file and shows a picture
+      - name: The window starts, loads every QML file and shows a picture and a PDF
         run: |
           cargo build -p uqview
           mkdir -p /tmp/pics
           magick -size 640x400 gradient:'#3e8ef7'-'#e5484d' /tmp/pics/a.png
           magick -size 300x300 xc:'#46a758' /tmp/pics/b.jpg
+          magick /tmp/pics/a.png /tmp/pics/b.jpg /tmp/pics/doc.pdf
           QT_FORCE_STDERR_LOGGING=1 QT_QPA_PLATFORM=offscreen timeout 6 ./target/debug/uqview /tmp/pics/a.png 2>&1 | tee /tmp/gui.log || true
           QT_FORCE_STDERR_LOGGING=1 QT_QPA_PLATFORM=offscreen timeout 6 ./target/debug/uqview --markup /tmp/pics/b.jpg 2>&1 | tee -a /tmp/gui.log || true
+          QT_FORCE_STDERR_LOGGING=1 QT_QPA_PLATFORM=offscreen timeout 6 ./target/debug/uqview --new-window /tmp/pics/doc.pdf 2>&1 | tee -a /tmp/gui.log || true
           ! grep -E "ReferenceError|TypeError|unavailable|Unable to assign|is not installed|is not a type|Cannot assign" /tmp/gui.log
       - name: The command line answers
         run: |

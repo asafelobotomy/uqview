@@ -13,7 +13,8 @@ bool uqview_copy_image(rust::Str path);
 // Draw the marks (JSON, see paint.h) on the full-size picture, crop it, then save it to dst
 // (when dst isn't empty) and/or put it on the clipboard. "" when done, else why not.
 rust::String uqview_render_markup(rust::Str src, rust::Str marks, rust::Str dst, bool clipboard);
-// Make MarkupCanvas available to QML as org.uqview.paint 1.0.
+// Make MarkupCanvas available to QML as org.uqview.paint 1.0, and PdfDocument and PdfPage as
+// org.uqview.pdf 1.0.
 void uqview_register_types();
 // Use uQ's icon theme (from its tokens) when it names one that's installed.
 void uqview_set_icon_theme(rust::Str name);

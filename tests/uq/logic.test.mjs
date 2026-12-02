@@ -49,4 +49,10 @@ test("the default app line", () => {
   assert.equal(L.defaultLine(L.defaultState({ code: 0, output: { default: false, current: "org.kde.gwenview.desktop" } })), "Pictures open in Gwenview.");
   assert.equal(L.defaultLine(L.defaultState({ code: 0, output: { default: false, current: "" } })), "No app is set to open pictures.");
   assert.equal(L.defaultLine(null), "Couldn't check which app opens pictures.");
+  const both = L.defaultState({ code: 0, output: { default: true, current: "x", pdf: false, pdf_current: "okularApplication_pdf.desktop" } });
+  assert.equal(L.defaultLine(both, true), "PDFs open in Okular.");
+  assert.equal(L.defaultLine(both, false), "Pictures open in uQview.");
+  assert.equal(L.defaultLine(L.defaultState({ code: 0, output: { default: true, current: "x", pdf: true } }), true), "PDFs open in uQview.");
+  assert.equal(L.defaultLine(L.defaultState({ code: 0, output: { default: true } }), true), "No app is set to open PDFs.");
+  assert.equal(L.defaultLine(null, true), "Couldn't check which app opens PDFs.");
 });

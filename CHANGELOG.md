@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — 2026-12-02
+
+- **PDFs open in uQview**, so Okular is no longer needed on uQ. A PDF opens in its own view with the pages one under another: scroll, zoom (fit width, fit page, automatic, 100 %, `Ctrl`+wheel or pinch around the pointer), type a page number (`Ctrl+G`), find text with every match lit (`Ctrl+F`, Enter and Shift+Enter step, Match case), a side panel (`F9`) with page thumbnails, the table of contents and the document's details, links inside the PDF and to the web, and a password prompt for locked PDFs. Right-click or `Ctrl+C` copies a page's text. A PDF rewritten on disk (a LaTeX build, a download finishing) shows its new pages where you were. Pages are drawn by poppler (`poppler-qt6`, a new dependency) off the window's thread, only those in view, so long documents scroll smoothly.
+- **`uqview default set pdf`** makes uQview the app PDFs open in (`default set pictures` for pictures; `default set` does both), `default status` reports both, and uQ Settings › Apps › uQview has an "Open PDFs with uQview" row. The desktop entry lists `application/pdf`.
+- The picture view's top bar moved to its own file (`TopBar.qml`), keeping `AppView.qml` within uQ's 400-line limit.
+
 ## 0.1.6 — 2026-11-22
 
 - **uQview follows uQ's Reduce motion** and takes its look from uQ's shared theme base. `Theme.qml` is now `UqThemeBase` (vendored unchanged from uQ's `native/uq-consts`, uq-consts 1.0.0), with the desktop's own palette off uQ as before; inner corners use `radiusControl`.

@@ -1,15 +1,15 @@
 [Desktop Entry]
 Type=Application
 Name=uQview
-GenericName=Image Viewer
-Comment=View pictures, mark them up and set them as your wallpaper
+GenericName=Image and PDF Viewer
+Comment=View pictures and PDFs, mark pictures up and set them as your wallpaper
 Exec=uqview %U
 TryExec=uqview
 Icon=uqview
 Terminal=false
 Categories=Graphics;Viewer;Qt;
-Keywords=image;picture;photo;viewer;screenshot;markup;annotate;wallpaper;
-MimeType=image/png;image/jpeg;image/gif;image/webp;image/bmp;image/tiff;image/svg+xml;image/avif;image/heif;image/heic;image/jxl;image/apng;image/x-icon;image/vnd.microsoft.icon;image/x-tga;image/x-portable-anymap;image/x-portable-bitmap;image/x-portable-graymap;image/x-portable-pixmap;image/x-xbitmap;image/x-xpixmap;image/x-exr;image/x-dds;image/qoi;image/jp2;image/vnd.adobe.photoshop;image/x-xcf;
+Keywords=image;picture;photo;viewer;screenshot;markup;annotate;wallpaper;pdf;document;
+MimeType=image/png;image/jpeg;image/gif;image/webp;image/bmp;image/tiff;image/svg+xml;image/avif;image/heif;image/heic;image/jxl;image/apng;image/x-icon;image/vnd.microsoft.icon;image/x-tga;image/x-portable-anymap;image/x-portable-bitmap;image/x-portable-graymap;image/x-portable-pixmap;image/x-xbitmap;image/x-xpixmap;image/x-exr;image/x-dds;image/qoi;image/jp2;image/vnd.adobe.photoshop;image/x-xcf;application/pdf;
 StartupWMClass=io.github.asafelobotomy.uqview
 Actions=markup;
 

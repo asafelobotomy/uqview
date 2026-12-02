@@ -101,3 +101,10 @@ test("tabs: next and previous wrap", () => {
   assert.equal(L.cycle(0, 3, -1), 2);
   assert.equal(L.cycle(0, 0, 1), -1);
 });
+
+test("PDFs show in the PDF view", () => {
+  assert.ok(L.isPdf("/a/Report.PDF"));
+  assert.ok(L.isPdf("/a/b.pdf"));
+  assert.ok(!L.isPdf("/a/pdf.png"));
+  assert.ok(!L.isPdf(""));
+});
