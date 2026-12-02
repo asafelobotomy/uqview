@@ -42,30 +42,43 @@ function onOff(b) {
     return b ? "on" : "off";
 }
 
-// `default`'s answer as {isDefault, current} ("" for none), or null when it failed.
+// `default`'s answer as {isDefault, current, pdf, pdfCurrent} ("" for none), or null when it
+// failed.
 function defaultState(result) {
     if (!result || result.error !== undefined || result.code !== 0 || !result.output)
         return null;
-    return { isDefault: result.output["default"] === true, current: String(result.output.current || "") };
+    var o = result.output;
+    return {
+        isDefault: o["default"] === true,
+        current: String(o.current || ""),
+        pdf: o.pdf === true,
+        pdfCurrent: String(o.pdf_current || "")
+    };
 }
 
-// "Gwenview" from "org.kde.gwenview.desktop": the line under the Default row.
+// "Gwenview" from "org.kde.gwenview.desktop", "Okular" from "okularApplication_pdf.desktop":
+// the line under a Default row.
 function appName(desktopId) {
     var id = String(desktopId || "").replace(/\.desktop$/, "");
     if (id === "")
         return "";
-    var last = id.split(".").pop();
+    var last = id.split(".").pop().replace(/Application_\w+$/, "");
     return last.charAt(0).toUpperCase() + last.slice(1);
 }
 
-function defaultLine(state) {
+// The line under the pictures row (`pdf` false) or the PDFs row (`pdf` true).
+function defaultLine(state, pdf) {
+    var what = pdf ? "PDFs" : "pictures";
     if (state === null)
-        return "Couldn't check which app opens pictures.";
-    if (state.isDefault)
-        return "Pictures open in uQview.";
-    if (state.current === "")
-        return "No app is set to open pictures.";
-    return "Pictures open in " + appName(state.current) + ".";
+        return "Couldn't check which app opens " + what + ".";
+    var is = pdf ? state.pdf : state.isDefault;
+    var current = pdf ? state.pdfCurrent : state.current;
+    var What = what.charAt(0).toUpperCase() + what.slice(1);
+    if (is)
+        return What + " open in uQview.";
+    if (current === "")
+        return "No app is set to open " + what + ".";
+    return What + " open in " + appName(current) + ".";
 }
 
 // A failed command's message for the page.

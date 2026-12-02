@@ -1,4 +1,4 @@
-# uQview's page in uQ Settings (under Apps): open pictures with uQview, and how it browses,
+# uQview's page in uQ Settings (under Apps): open pictures and PDFs with uQview, and how it browses,
 # looks and saves mark-ups. Installed to /usr/share/uq/settings/pages/uqview/ by uqview's
 # package; inert without uQ. Everything goes through the `uqview` command line; reference:
 # docs/settings-pages.md in uQ.
@@ -8,12 +8,17 @@ name = "uQview"
 icon = "uqview"
 category = "apps"
 qml = "Page.qml"
-keywords = ["image", "picture", "photo", "viewer", "uqview", "screenshot", "mark up", "annotate"]
+keywords = ["image", "picture", "photo", "viewer", "uqview", "screenshot", "mark up", "annotate", "pdf", "document"]
 
 [[setting]]
 id = "default"
 label = "Open pictures with uQview"
 keywords = ["default", "image viewer", "gwenview", "mime", "file type"]
+
+[[setting]]
+id = "default_pdf"
+label = "Open PDFs with uQview"
+keywords = ["default", "pdf", "document viewer", "okular", "mime", "file type"]
 
 [[setting]]
 id = "sort"
@@ -76,6 +81,12 @@ watch = { files = ["~/.config/mimeapps.list"] }
 
 [[command]]
 id = "default-set"
-argv = ["/usr/bin/uqview", "default", "set", "--json"]
+argv = ["/usr/bin/uqview", "default", "set", "pictures", "--json"]
+output = "json"
+timeout_ms = 10000
+
+[[command]]
+id = "default-set-pdf"
+argv = ["/usr/bin/uqview", "default", "set", "pdf", "--json"]
 output = "json"
 timeout_ms = 10000

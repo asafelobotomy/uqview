@@ -262,11 +262,12 @@ Window {
 
     FileDialog {
         id: dialog
-        title: "Open pictures"
+        title: "Open pictures or PDFs"
         fileMode: FileDialog.OpenFiles
         nameFilters: {
             var s = JSON.parse(shell.suffixesJson || "[]");
-            return ["Pictures (" + s.map(function (e) { return "*." + e; }).join(" ") + ")", "All files (*)"];
+            var pics = s.map(function (e) { return "*." + e; }).join(" ");
+            return ["Pictures and PDFs (" + pics + " *.pdf)", "Pictures (" + pics + ")", "PDFs (*.pdf)", "All files (*)"];
         }
         onAccepted: {
             var list = [];

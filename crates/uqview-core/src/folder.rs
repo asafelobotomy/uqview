@@ -62,6 +62,11 @@ pub fn extension(p: &Path) -> Option<String> {
         .map(str::to_ascii_lowercase)
 }
 
+/// Whether `p` is a PDF (by extension). PDFs open on their own, not among a folder's pictures.
+pub fn is_pdf(p: &Path) -> bool {
+    extension(p).is_some_and(|e| e == "pdf")
+}
+
 /// Whether `p` looks like an image this viewer can show (by extension).
 pub fn is_image(p: &Path, exts: &HashSet<String>) -> bool {
     extension(p).is_some_and(|e| exts.contains(&e))
@@ -145,6 +150,9 @@ pub fn open(
     descending: bool,
 ) -> (Vec<PathBuf>, usize) {
     let abs = absolute(arg);
+    if is_pdf(&abs) && !abs.is_dir() {
+        return (vec![abs], 0);
+    }
     if abs.is_dir() {
         (list(&abs, exts, sort, descending).unwrap_or_default(), 0)
     } else {
@@ -261,6 +269,19 @@ mod tests {
         assert!(files[0].ends_with("odd.xyz"));
         let (files, i) = open(t.path(), &exts(), Sort::Name, false);
         assert_eq!((files.len(), i), (3, 0));
+    }
+
+    #[test]
+    fn a_pdf_opens_on_its_own() {
+        let t = tempfile::tempdir().unwrap();
+        for n in ["1.png", "2.png", "Paper.PDF"] {
+            std::fs::write(t.path().join(n), n).unwrap();
+        }
+        let pdf = t.path().join("Paper.PDF");
+        assert!(is_pdf(&pdf) && !is_pdf(&t.path().join("1.png")));
+        assert_eq!(open(&pdf, &exts(), Sort::Name, false), (vec![pdf], 0));
+        // A folder still lists its pictures only.
+        assert_eq!(open(t.path(), &exts(), Sort::Name, false).0.len(), 2);
     }
 
     #[test]

@@ -22,8 +22,9 @@ Item {
                     root.cfg = c;
                     return { code: 0, output: { ok: true, config: c } };
                 },
-                default: { code: 0, output: { default: false, current: "org.kde.gwenview.desktop" } },
-                "default-set": { code: 0, output: { ok: true, default: true } }
+                default: { code: 0, output: { default: false, current: "org.kde.gwenview.desktop", pdf: false, pdf_current: "okularApplication_pdf.desktop" } },
+                "default-set": { code: 0, output: { ok: true, default: true } },
+                "default-set-pdf": { code: 0, output: { ok: true, default: true } }
             })
     }
 
@@ -63,8 +64,10 @@ Item {
                 const img = grabImage(root);
                 img.save(root.shotsDir + "/uqview-page.png");
             }
-            loader.item.makeDefault();
+            loader.item.makeDefault("pictures");
             tryVerify(() => fake.calls.some(c => c[1] === "default-set"));
+            loader.item.makeDefault("pdf");
+            tryVerify(() => fake.calls.some(c => c[1] === "default-set-pdf"));
         }
     }
 }

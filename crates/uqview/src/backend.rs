@@ -264,7 +264,8 @@ impl Backend {
         if self.files.len() > 1 && self.files.iter().any(|f| f.parent() != cur.parent()) {
             return;
         }
-        if !cur.exists() {
+        // A PDF shows on its own and watches its own file.
+        if !cur.exists() || folder::is_pdf(&cur) {
             return;
         }
         let (sort, desc) = (self.config.sort, self.config.sort_descending);

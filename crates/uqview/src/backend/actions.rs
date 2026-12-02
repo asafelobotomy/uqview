@@ -149,9 +149,13 @@ impl Backend {
 
     pub(crate) fn info(&self, path: &QString) -> QString {
         let p = path_of(path);
-        let mut v: serde_json::Value =
+        // A PDF's pages and details come from its PdfDocument in the window.
+        let mut v: serde_json::Value = if folder::is_pdf(&p) {
+            json!({ "format": "PDF", "document": true })
+        } else {
             serde_json::from_str(&ffi::uqview_image_info(&p.to_string_lossy()))
-                .unwrap_or_else(|_| json!({}));
+                .unwrap_or_else(|_| json!({}))
+        };
         if let Ok(meta) = std::fs::metadata(&p) {
             v["size"] = json!(folder::human_size(meta.len()));
             if let Ok(m) = meta.modified()

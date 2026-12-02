@@ -2,6 +2,7 @@
 #include "uqview/cpp/instance.h"
 #include "uqview/cpp/markupcanvas.h"
 #include "uqview/cpp/paint.h"
+#include "uqview/cpp/pdf.h"
 
 #include <QClipboard>
 #include <QDir>
@@ -171,6 +172,7 @@ rust::String uqview_render_markup(rust::Str src, rust::Str marks, rust::Str dst,
 void uqview_register_types()
 {
     qmlRegisterType<MarkupCanvas>("org.uqview.paint", 1, 0, "MarkupCanvas");
+    uqview::registerPdfTypes();
     qmlRegisterSingletonInstance("org.uqview.instance", 1, 0, "Instance", Instance::get());
 }
 

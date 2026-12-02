@@ -1,7 +1,8 @@
 # uQview
 
-A fast picture viewer for [uQ](https://github.com/asafelobotomy/uq), in the family of uQ's native
-apps. It replaces Gwenview as uQ's image viewer and brings back marking up screenshots.
+A fast picture and PDF viewer for [uQ](https://github.com/asafelobotomy/uq), in the family of uQ's
+native apps. It replaces Gwenview as uQ's image viewer and Okular as its PDF viewer, and brings back
+marking up screenshots.
 
 - **View**: opens a picture and steps through its folder (arrow keys, Space, the mouse's side
   buttons, the thumbnail strip, or clicking the window's edges). Pictures are decoded at screen
@@ -20,9 +21,16 @@ apps. It replaces Gwenview as uQ's image viewer and brings back marking up scree
 - **Set as wallpaper** straight into uQ (`uqctl wallpaper set`), so Settings › Wallpaper shows it.
 - **Copy** (`Ctrl+C`, the picture and its file), **move to the trash** (`Del`) with Undo,
   **details** (`I`), **show in folder**, full screen (`F11`), drag and drop.
+- **PDFs**: pages one under another, drawn by poppler off the window's thread (only those in
+  view). Zoom to fit the width or the page, automatic or a set size (`Ctrl`+wheel or pinch around
+  the pointer, `+`/`-`, `W`, `F`, `0`, `1`), go to a page (`Ctrl+G`), find text with every match
+  lit (`Ctrl+F` or `/`, Enter/Shift+Enter or F3), a side panel (`F9`) with thumbnails, the table of
+  contents and details, links inside the PDF and to the web (only `http`, `https` and `mailto`
+  open), locked PDFs ask for their password, `Ctrl+C` or right-click copies a page's text, and a
+  PDF rewritten on disk reloads in place.
 - **uQ theme**: colours, corner radius, fonts and icon theme follow uQ's theme live; elsewhere it
   follows the desktop palette.
-- **uQ Settings page** (Apps › uQview): make uQview the default picture app, the order of pictures,
+- **uQ Settings page** (Apps › uQview): make uQview the default app for pictures and for PDFs, the order of pictures,
   wrap-around, thumbnails, background (theme, black, checkerboard), enlarging small pictures,
   how mark-ups are saved, asking before the trash.
 
@@ -32,19 +40,20 @@ AVIF, HEIF, JPEG XL, EXR, PSD, XCF and more through `qt6-imageformats` and `kima
 ## Command line
 
 ```
-uqview [FILE|FOLDER]...        view pictures (a folder opens at its first picture); with uQview
+uqview [FILE|FOLDER]...        view pictures or PDFs (a folder opens at its first picture); with uQview
                                already open, they open in a new tab there
 uqview --markup FILE           open FILE straight in Mark up (uQ's screenshot preview uses it)
 uqview --new-window FILE       open a separate window instead of a tab
 uqview config show|set [--json] KEY VALUE
-uqview default status|set [--json]
+uqview default status [--json]
+uqview default set [pictures|pdf] [--json]   (both when neither is named)
 ```
 
 Settings live in `~/.config/uqview/config.toml`.
 
 ## Building
 
-Needs Rust and Qt 6 (base, declarative, svg). On Arch:
+Needs Rust, Qt 6 (base, declarative, svg) and poppler-qt6. On Arch:
 
 ```
 cargo build --release --workspace

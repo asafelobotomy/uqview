@@ -1,4 +1,4 @@
-//! "Open pictures with uQview": the picture types uqview's desktop entry lists, and the
+//! "Open pictures (and PDFs) with uQview": the types uqview's desktop entry lists, and the
 //! `xdg-mime` commands that check and set it as their default app.
 
 pub const DESKTOP_ID: &str = "io.github.asafelobotomy.uqview.desktop";
@@ -35,16 +35,37 @@ pub const MIMES: &[&str] = &[
     "image/x-xcf",
 ];
 
-/// `xdg-mime default <uqview> <every type>`.
-pub fn set_argv() -> Vec<String> {
+/// PDF documents, listed after the pictures in the desktop entry.
+pub const PDF_MIMES: &[&str] = &["application/pdf"];
+
+/// Which types `uqview default set` claims.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kinds {
+    Pictures,
+    Pdf,
+    Both,
+}
+
+/// `xdg-mime default <uqview> <the types of kinds>`.
+pub fn set_argv(kinds: Kinds) -> Vec<String> {
     let mut v = vec!["xdg-mime".to_string(), "default".into(), DESKTOP_ID.into()];
-    v.extend(MIMES.iter().map(|m| m.to_string()));
+    if kinds != Kinds::Pdf {
+        v.extend(MIMES.iter().map(|m| m.to_string()));
+    }
+    if kinds != Kinds::Pictures {
+        v.extend(PDF_MIMES.iter().map(|m| m.to_string()));
+    }
     v
 }
 
 /// Whether the answers of `xdg-mime query default` for PNG and JPEG name uqview.
 pub fn is_default(png: &str, jpeg: &str) -> bool {
     png.trim() == DESKTOP_ID && jpeg.trim() == DESKTOP_ID
+}
+
+/// Whether the answer of `xdg-mime query default application/pdf` names uqview.
+pub fn is_pdf_default(pdf: &str) -> bool {
+    pdf.trim() == DESKTOP_ID
 }
 
 #[cfg(test)]
@@ -60,8 +81,21 @@ mod tests {
             .split(';')
             .filter(|s| !s.is_empty())
             .collect();
-        assert_eq!(listed, MIMES);
-        assert_eq!(&set_argv()[..3], ["xdg-mime", "default", DESKTOP_ID]);
+        let all: Vec<&str> = MIMES.iter().chain(PDF_MIMES).copied().collect();
+        assert_eq!(listed, all);
+        assert_eq!(
+            &set_argv(Kinds::Both)[..3],
+            ["xdg-mime", "default", DESKTOP_ID]
+        );
+        assert_eq!(set_argv(Kinds::Both).len(), 3 + all.len());
+        assert_eq!(set_argv(Kinds::Pdf)[3..], ["application/pdf"]);
+        assert!(
+            !set_argv(Kinds::Pictures)
+                .iter()
+                .any(|m| m == "application/pdf")
+        );
+        assert!(is_pdf_default(&format!("{DESKTOP_ID}\n")));
+        assert!(!is_pdf_default("okularApplication_pdf.desktop"));
         assert!(is_default(&format!("{DESKTOP_ID}\n"), DESKTOP_ID));
         assert!(!is_default("org.kde.gwenview.desktop", DESKTOP_ID));
     }
