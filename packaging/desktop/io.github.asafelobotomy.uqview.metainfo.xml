@@ -37,6 +37,9 @@
     <mediatype>application/pdf</mediatype>
   </provides>
   <releases>
+    <release version="0.2.1" date="2026-12-04">
+      <description><p>A chosen entry is a solid accent fill with a frame and a hovered entry is the same seen through, in every menu and the PDF side panel, as everywhere in uQ.</p></description>
+    </release>
     <release version="0.2.0" date="2026-12-02">
       <description><p>Opens PDFs: pages, zoom, find, contents, thumbnails, links and passwords. uQview can be the app PDFs open in.</p></description>
     </release>

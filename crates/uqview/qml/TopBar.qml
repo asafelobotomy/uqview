@@ -90,30 +90,31 @@ Rectangle {
             onClicked: more.open()
             QQC2.Menu {
                 id: more
+                delegate: UqMenuItem {}
                 y: parent.height
-                QQC2.MenuItem { text: "Open…"; onTriggered: app.openRequested() }
-                QQC2.MenuItem { text: "Show in folder"; enabled: app.path !== ""; onTriggered: app.backend.showInFolder(app.path) }
-                QQC2.MenuItem { text: app.fullscreen ? "Leave full screen" : "Full screen"; onTriggered: app.fullscreenToggled() }
+                UqMenuItem { text: "Open…"; onTriggered: app.openRequested() }
+                UqMenuItem { text: "Show in folder"; enabled: app.path !== ""; onTriggered: app.backend.showInFolder(app.path) }
+                UqMenuItem { text: app.fullscreen ? "Leave full screen" : "Full screen"; onTriggered: app.fullscreenToggled() }
                 QQC2.MenuSeparator {}
-                QQC2.MenuItem {
+                UqMenuItem {
                     text: "Sort by name"
                     checkable: true
                     checked: app.cfg.sort === "name"
                     onTriggered: app.backend.configSet("sort", "name")
                 }
-                QQC2.MenuItem {
+                UqMenuItem {
                     text: "Sort by date"
                     checkable: true
                     checked: app.cfg.sort === "date"
                     onTriggered: app.backend.configSet("sort", "date")
                 }
-                QQC2.MenuItem {
+                UqMenuItem {
                     text: "Sort by size"
                     checkable: true
                     checked: app.cfg.sort === "size"
                     onTriggered: app.backend.configSet("sort", "size")
                 }
-                QQC2.MenuItem {
+                UqMenuItem {
                     text: "Show thumbnails"
                     checkable: true
                     checked: app.cfg.show_thumbnails !== false

@@ -321,9 +321,11 @@ Item {
 
     QQC2.Menu {
         id: pageMenu
-        QQC2.MenuItem { text: "Copy this page's text"; onTriggered: pv.copyPageText() }
-        QQC2.MenuItem { text: "Fit width"; onTriggered: pv.zoomTo("width") }
-        QQC2.MenuItem { text: "Fit page"; onTriggered: pv.zoomTo("page") }
+
+        delegate: UqMenuItem {}
+        UqMenuItem { text: "Copy this page's text"; onTriggered: pv.copyPageText() }
+        UqMenuItem { text: "Fit width"; onTriggered: pv.zoomTo("width") }
+        UqMenuItem { text: "Fit page"; onTriggered: pv.zoomTo("page") }
     }
 
     PinchHandler {
