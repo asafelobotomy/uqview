@@ -228,9 +228,10 @@ Rectangle {
                 onClicked: saveMenu.open()
                 QQC2.Menu {
                     id: saveMenu
+                    delegate: UqMenuItem {}
                     y: parent.height
-                    QQC2.MenuItem { text: "Save as a copy"; onTriggered: mk.save("copy") }
-                    QQC2.MenuItem { text: "Save over the original"; onTriggered: mk.save("overwrite") }
+                    UqMenuItem { text: "Save as a copy"; onTriggered: mk.save("copy") }
+                    UqMenuItem { text: "Save over the original"; onTriggered: mk.save("overwrite") }
                 }
             }
         }

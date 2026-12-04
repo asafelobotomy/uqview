@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-04
+
+- **A choice looks the same as everywhere in uQ.** In every menu, the entry in effect (the zoom mode in a PDF) is a solid fill in the accent colour with a frame, and the entry under the pointer or the keyboard is the same fill and frame seen through. The PDF side panel's tabs and table of contents follow it (uQ's `UqPick`, from `uq-consts` 1.1.0).
+
 ## 0.2.0 — 2026-12-02
 
 - **PDFs open in uQview**, so Okular is no longer needed on uQ. A PDF opens in its own view with the pages one under another: scroll, zoom (fit width, fit page, automatic, 100 %, `Ctrl`+wheel or pinch around the pointer), type a page number (`Ctrl+G`), find text with every match lit (`Ctrl+F`, Enter and Shift+Enter step, Match case), a side panel (`F9`) with page thumbnails, the table of contents and the document's details, links inside the PDF and to the web, and a password prompt for locked PDFs. Right-click or `Ctrl+C` copies a page's text. A PDF rewritten on disk (a LaTeX build, a download finishing) shows its new pages where you were. Pages are drawn by poppler (`poppler-qt6`, a new dependency) off the window's thread, only those in view, so long documents scroll smoothly.

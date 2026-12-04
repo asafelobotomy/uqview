@@ -37,15 +37,17 @@ Rectangle {
         hoverEnabled: true
         focusPolicy: Qt.NoFocus
         onClicked: side.tab = key
-        background: Rectangle {
+        background: UqPick {
+            id: tabPick
             radius: Math.max(4, Theme.radiusControl)
-            color: side.tab === tb.key ? Theme.surfaceAlt : (tb.hovered ? Theme.bg : "transparent")
+            selected: side.tab === tb.key
+            hovered: tb.hovered
         }
         contentItem: QQC2.Label {
             text: tb.text
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
-            color: side.tab === tb.key ? Theme.text : Theme.textMuted
+            color: side.tab === tb.key ? tabPick.ink : Theme.textMuted
             font.family: Theme.fontUi
             font.pointSize: Theme.smallSize
             font.bold: side.tab === tb.key
@@ -139,7 +141,7 @@ Rectangle {
             width: contents.width
             enabled: modelData.page >= 0
             leftPadding: 12 + modelData.depth * 14
-            background: Rectangle { color: entry.hovered ? Theme.surfaceAlt : "transparent" }
+            background: UqPick { radius: 0; hovered: entry.hovered; focused: entry.visualFocus }
             contentItem: RowLayout {
                 spacing: 6
                 QQC2.Label {

@@ -118,11 +118,12 @@ Rectangle {
             onClicked: zoomMenu.open()
             QQC2.Menu {
                 id: zoomMenu
+                delegate: UqMenuItem {}
                 y: parent.height
-                QQC2.MenuItem { text: "Fit width (W)"; checkable: true; checked: bar.view.mode === "width"; onTriggered: bar.view.zoomTo("width") }
-                QQC2.MenuItem { text: "Fit page (F)"; checkable: true; checked: bar.view.mode === "page"; onTriggered: bar.view.zoomTo("page") }
-                QQC2.MenuItem { text: "Automatic (0)"; checkable: true; checked: bar.view.mode === "auto"; onTriggered: bar.view.zoomTo("auto") }
-                QQC2.MenuItem { text: "Actual size (1)"; onTriggered: bar.view.zoomTo("", 1) }
+                UqMenuItem { text: "Fit width (W)"; checkable: true; checked: bar.view.mode === "width"; onTriggered: bar.view.zoomTo("width") }
+                UqMenuItem { text: "Fit page (F)"; checkable: true; checked: bar.view.mode === "page"; onTriggered: bar.view.zoomTo("page") }
+                UqMenuItem { text: "Automatic (0)"; checkable: true; checked: bar.view.mode === "auto"; onTriggered: bar.view.zoomTo("auto") }
+                UqMenuItem { text: "Actual size (1)"; onTriggered: bar.view.zoomTo("", 1) }
             }
         }
         IconButton { iconName: "zoom-in"; tip: "Zoom in"; shortcut: "+"; enabled: bar.ready; onClicked: bar.view.zoomStep(1) }
@@ -143,11 +144,12 @@ Rectangle {
             onClicked: more.open()
             QQC2.Menu {
                 id: more
+                delegate: UqMenuItem {}
                 y: parent.height
-                QQC2.MenuItem { text: "Open…"; onTriggered: bar.view.openRequested() }
-                QQC2.MenuItem { text: "Show in folder"; onTriggered: bar.view.showInFolder() }
-                QQC2.MenuItem { text: "Copy this page's text"; enabled: bar.ready; onTriggered: bar.view.copyPageText() }
-                QQC2.MenuItem { text: bar.fullscreen ? "Leave full screen" : "Full screen"; onTriggered: bar.view.fullscreenToggled() }
+                UqMenuItem { text: "Open…"; onTriggered: bar.view.openRequested() }
+                UqMenuItem { text: "Show in folder"; onTriggered: bar.view.showInFolder() }
+                UqMenuItem { text: "Copy this page's text"; enabled: bar.ready; onTriggered: bar.view.copyPageText() }
+                UqMenuItem { text: bar.fullscreen ? "Leave full screen" : "Full screen"; onTriggered: bar.view.fullscreenToggled() }
             }
         }
     }
