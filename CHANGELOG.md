@@ -5,6 +5,10 @@
 - **A Flatpak for other distributions.** Each release gets `uqview.flatpak`, built on Flathub's KDE runtime (6.11) with poppler built in. CI builds it on every pull request, installs it and checks that it opens a window and follows a uQ theme change. The AUR package stays the way to install on Arch.
 - **uq-theme 1.2.0.** Inside a Flatpak the app reads uQ's theme from the host's `~/.local/state/uq`, not its own sandbox folder.
 
+## 0.2.2 — 2026-12-05
+
+- Errors, codes and ids have a Copy to clipboard icon beside them that copies exactly what they say (uQ's uq-copy kit).
+
 ## 0.2.1 — 2026-12-04
 
 - **A choice looks the same as everywhere in uQ.** In every menu, the entry in effect (the zoom mode in a PDF) is a solid fill in the accent colour with a frame, and the entry under the pointer or the keyboard is the same fill and frame seen through. The PDF side panel's tabs and table of contents follow it (uQ's `UqPick`, from `uq-consts` 1.1.0).

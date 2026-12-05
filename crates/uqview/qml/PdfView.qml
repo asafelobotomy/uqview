@@ -363,6 +363,11 @@ Item {
             font.pointSize: Theme.bodySize
             textFormat: Text.PlainText
         }
+        UqCopy {
+            objectName: "pdfErrorCopy"
+            Layout.alignment: Qt.AlignHCenter
+            copyText: doc.status === "error" ? ["Couldn't open this PDF", doc.error].filter(s => s).join("\n") : ""
+        }
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
             visible: doc.status === "locked"

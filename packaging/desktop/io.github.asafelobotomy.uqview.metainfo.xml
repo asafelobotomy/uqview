@@ -37,6 +37,9 @@
     <mediatype>application/pdf</mediatype>
   </provides>
   <releases>
+    <release version="0.2.2" date="2026-12-05">
+      <description><p>Errors, codes and ids have a Copy to clipboard icon beside them that copies exactly what they say (uQ's uq-copy kit).</p></description>
+    </release>
     <release version="0.2.1" date="2026-12-04">
       <description><p>A chosen entry is a solid accent fill with a frame and a hovered entry is the same seen through, in every menu and the PDF side panel, as everywhere in uQ.</p></description>
     </release>

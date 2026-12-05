@@ -46,6 +46,11 @@ Rectangle {
             font.pointSize: Theme.bodySize
             textFormat: Text.PlainText
         }
+        // An error can be copied whole; hovering keeps the message up.
+        UqCopy {
+            objectName: "toastCopy"
+            copyText: toast.kind === "error" ? toast.text : ""
+        }
         IconButton {
             visible: toast.kind === "trashed"
             text: "Undo"
