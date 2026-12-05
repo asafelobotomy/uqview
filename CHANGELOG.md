@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-05
 
 - **An AppImage for any distribution.** Each release also gets `uqview-x86_64.AppImage`: built on Arch with every library it loads (Qt, the C library and loader included), so the one file runs on old and new distributions alike. CI builds it on every pull request, then launches it on Ubuntu and checks that it opens a window and follows a uQ theme change.
 - **A Flatpak for other distributions.** Each release gets `uqview.flatpak`, built on Flathub's KDE runtime (6.11) with poppler built in. CI builds it on every pull request, installs it and checks that it opens a window and follows a uQ theme change. The AUR package stays the way to install on Arch.
