@@ -62,6 +62,8 @@ sudo scripts/install-files.sh
 
 Or install `uqview` from the AUR.
 
+On other distributions: each release has `uqview.flatpak` (Flathub's KDE runtime, with poppler built in for PDFs). Install it with `flatpak install --user uqview.flatpak`. It follows uQ's theme when uQ is there; "Set as wallpaper" needs uQ's `uqctl`, which the sandbox cannot reach. `packaging/flatpak/` holds the manifest (`prepare.sh` writes the crate list from `Cargo.lock`); CI builds it and checks that it opens a window.
+
 ## Testing
 
 `cargo test` (the rules in `uqview-core`), `node --test tests/*/*.test.mjs` (the window's and
