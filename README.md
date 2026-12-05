@@ -64,6 +64,8 @@ Or install `uqview` from the AUR.
 
 On other distributions: each release has `uqview.flatpak` (Flathub's KDE runtime, with poppler built in for PDFs). Install it with `flatpak install --user uqview.flatpak`. It follows uQ's theme when uQ is there; "Set as wallpaper" needs uQ's `uqctl`, which the sandbox cannot reach. `packaging/flatpak/` holds the manifest (`prepare.sh` writes the crate list from `Cargo.lock`); CI builds it and checks that it opens a window.
 
+Or the AppImage: each release also has `uqview-x86_64.AppImage`, one file that runs on any x86_64 distribution (built on Arch with every library it needs, the C library included). Make it executable and run it. It follows uQ's theme too, but it doesn't add itself to the app menu or the file associations; an AppImage manager such as Gear Lever does that. PDFs work (poppler is inside). `packaging/appimage/` holds the build; CI builds it on Arch and checks that it opens a window on Ubuntu.
+
 ## Testing
 
 `cargo test` (the rules in `uqview-core`), `node --test tests/*/*.test.mjs` (the window's and
