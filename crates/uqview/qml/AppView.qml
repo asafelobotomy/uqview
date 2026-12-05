@@ -229,6 +229,12 @@ Item {
                 font.pointSize: Theme.bodySize
                 textFormat: Text.PlainText
             }
+            UqCopy {
+                objectName: "failedCopy"
+                Layout.alignment: Qt.AlignHCenter
+                copyText: app.path !== "" && viewer.failed
+                    ? ["Couldn't show this picture", app.path, app.info.error || ""].filter(s => s !== "").join("\n") : ""
+            }
             IconButton {
                 Layout.alignment: Qt.AlignHCenter
                 visible: app.path === ""

@@ -31,6 +31,7 @@ fn main() {
         QmlFile::from("Theme.qml").singleton(true),
         QmlFile::from("UqThemeBase.qml"),
         QmlFile::from("UqPick.qml"),
+        QmlFile::from("UqCopy.qml"),
     ]);
     let mut builder = CxxQtBuilder::new_qml_module(module);
     for dir in &poppler.include_paths {
