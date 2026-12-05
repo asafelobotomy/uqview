@@ -1,0 +1,84 @@
+# uQview as a Flatpak, on the KDE runtime (Qt 6, KImageFormats). Built in CI
+# (.github/workflows/flatpak.yml) and attached to each release as uqview.flatpak. Poppler (PDFs)
+# is built here as Flathub's Okular does. The crates come from cargo-sources.json, which
+# prepare.sh writes from Cargo.lock (flatpak-builder builds offline).
+app-id: io.github.asafelobotomy.uqview
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: uqview
+rename-icon: uqview
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # A picture viewer steps through the other pictures in the folder, marks them up and moves
+  # them to the trash.
+  - --filesystem=host
+  - --filesystem=xdg-data/Trash
+  # uQ's theme (tokens.json). The folder above theme/: uqd swaps theme/ on every change.
+  - --filesystem=~/.local/state/uq:ro
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /share/man
+modules:
+  - name: poppler-data
+    buildsystem: cmake-ninja
+    builddir: true
+    sources:
+      - type: archive
+        url: https://poppler.freedesktop.org/poppler-data-0.4.12.tar.gz
+        sha256: c835b640a40ce357e1b83666aabd95edffa24ddddd49b8daff63adb851cdab74
+
+  - name: poppler
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DCMAKE_INSTALL_LIBDIR=lib
+      - -DBUILD_GTK_TESTS=OFF
+      - -DBUILD_QT5_TESTS=OFF
+      - -DBUILD_QT6_TESTS=OFF
+      - -DBUILD_CPP_TESTS=OFF
+      - -DBUILD_MANUAL_TESTS=OFF
+      - -DENABLE_UTILS=OFF
+      - -DENABLE_CPP=OFF
+      - -DENABLE_GLIB=OFF
+      - -DENABLE_QT5=OFF
+      - -DENABLE_QT6=ON
+      - -DENABLE_BOOST=OFF
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://poppler.freedesktop.org/poppler-26.11.0.tar.xz
+        sha256: 41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb
+
+  - name: uqview
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/uqview/cargo
+        CARGO_NET_OFFLINE: 'true'
+    build-commands:
+      - cargo build --offline --release --workspace
+      - install -Dm755 target/release/uqview /app/bin/uqview
+      - install -Dm644 packaging/desktop/io.github.asafelobotomy.uqview.desktop /app/share/applications/io.github.asafelobotomy.uqview.desktop
+      # The icon is renamed to the app ID (rename-icon), so the metainfo names it that way too.
+      - sed 's|<icon type="stock">uqview</icon>|<icon type="stock">io.github.asafelobotomy.uqview</icon>|' packaging/desktop/io.github.asafelobotomy.uqview.metainfo.xml
+        | install -Dm644 /dev/stdin /app/share/metainfo/io.github.asafelobotomy.uqview.metainfo.xml
+      - install -Dm644 packaging/desktop/uqview.svg /app/share/icons/hicolor/scalable/apps/uqview.svg
+      - install -Dm644 LICENSE /app/share/licenses/io.github.asafelobotomy.uqview/LICENSE
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - target
+          - .flatpak-builder
+      - cargo-sources.json
