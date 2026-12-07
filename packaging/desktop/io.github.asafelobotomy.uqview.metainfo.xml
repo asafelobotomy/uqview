@@ -37,6 +37,9 @@
     <mediatype>application/pdf</mediatype>
   </provides>
   <releases>
+    <release version="0.3.1" date="2026-12-07">
+      <description><p>serde_json 1.0.157, which fixes two security advisories (RUSTSEC-2026-0649, RUSTSEC-2026-0650), and uQ's shared kits at 1.2.0.</p></description>
+    </release>
     <release version="0.3.0" date="2026-12-05">
       <description><p>Builds for other distributions: a Flatpak and an AppImage attached to each release, both launch-tested in CI and following uQ's theme.</p></description>
     </release>

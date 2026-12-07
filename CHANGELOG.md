@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-12-07
+
+- **Security: serde_json 1.0.157.** It fixes two advisories (RUSTSEC-2026-0649, RUSTSEC-2026-0650) in the JSON library uQview uses to read uQ's theme and its own settings.
+- uQ's shared kits at 1.2.0. uq-consts 1.2.0 teaches its path helpers about Flatpak; uQview only carries its QML files (`UqThemeBase.qml`, `UqPick.qml`), where just the version line changes, so nothing looks or works differently. CI's shared uQ workflows are pinned at uQ 0.3.85.
+
 ## 0.3.0 — 2026-12-05
 
 - **An AppImage for any distribution.** Each release also gets `uqview-x86_64.AppImage`: built on Arch with every library it loads (Qt, the C library and loader included), so the one file runs on old and new distributions alike. CI builds it on every pull request, then launches it on Ubuntu and checks that it opens a window and follows a uQ theme change.
