@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: rustup toolchain install stable --profile minimal -c rustfmt,clippy
       # uQ's kits (uq/native.toml) are exactly the pinned releases, and the logged problem codes
       # match uq/diag/uqview.toml
@@ -39,6 +41,8 @@ jobs:
           pacman -Syu --noconfirm --needed git rust clang base-devel qt6-base qt6-declarative qt6-svg \
             qt6-imageformats poppler-qt6 breeze-icons imagemagick
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: cargo clippy -p uqview --all-targets -- -D warnings
       - run: cargo test -p uqview
       - name: The window starts, loads every QML file and shows a picture and a PDF
