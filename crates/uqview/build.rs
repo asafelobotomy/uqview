@@ -18,7 +18,6 @@ fn main() {
         "qml/PdfBar.qml",
         "qml/PdfSide.qml",
         "qml/PdfFind.qml",
-        "qml/UqMenuItem.qml",
         "qml/pdf.js",
     ];
     // PDFs are drawn by poppler (poppler-qt6); pkg-config also tells cargo to link it.
@@ -32,6 +31,8 @@ fn main() {
         QmlFile::from("UqThemeBase.qml"),
         QmlFile::from("UqPick.qml"),
         QmlFile::from("UqCopy.qml"),
+        // uQ's uq-qml kit: beside Theme.qml and UqPick.qml, which it uses unimported.
+        QmlFile::from("UqMenuItem.qml"),
     ]);
     let mut builder = CxxQtBuilder::new_qml_module(module);
     for dir in &poppler.include_paths {
