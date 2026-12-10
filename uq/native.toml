@@ -25,3 +25,8 @@ dir = "tests/uq"
 [uq-copy]
 version = "1.0.0"
 files = ["crates/uqview/UqCopy.qml"]
+
+[uq-qml]
+version = "1.0.0"
+# IconButton and Toast stay uQview's own (text buttons, Undo toasts).
+files = ["crates/uqview/UqMenuItem.qml"]
