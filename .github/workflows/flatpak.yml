@@ -19,6 +19,11 @@ on:
 permissions:
   contents: read
 
+# A fixed name, not github.workflow: release.yml calls this workflow, where that is the caller's.
+concurrency:
+  group: flatpak-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   APP_ID: io.github.asafelobotomy.uqview
   BUNDLE: uqview.flatpak
@@ -26,6 +31,7 @@ env:
 jobs:
   flatpak:
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     permissions:
       contents: write
     steps:
