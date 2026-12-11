@@ -55,6 +55,13 @@ SettingsPage {
     Component.onCompleted: start()
     Component.onDestruction: page.dead = true
 
+    headerItems: [
+        QQC2.Button {
+            text: "Open uQview"
+            onClicked: page.ctx.openApp("io.github.asafelobotomy.uqview.desktop")
+        }
+    ]
+
     banners: [
         ErrorCard {
             visible: page.failure !== ""
@@ -74,6 +81,7 @@ SettingsPage {
             SettingRow {
                 settingId: "default"
                 label: "Open pictures with uQview"
+                iconName: "image-x-generic"
                 highlight: page.highlight
                 UqLabel {
                     text: page.defaults === undefined ? "Checking…" : Logic.defaultLine(page.defaults, false)
@@ -88,6 +96,7 @@ SettingsPage {
             SettingRow {
                 settingId: "default_pdf"
                 label: "Open PDFs with uQview"
+                iconName: "application-pdf"
                 highlight: page.highlight
                 UqLabel {
                     text: page.defaults === undefined ? "Checking…" : Logic.defaultLine(page.defaults, true)
@@ -108,6 +117,7 @@ SettingsPage {
             SettingRow {
                 settingId: "sort"
                 label: "Order of pictures"
+                iconName: "view-sort"
                 highlight: page.highlight
                 UqComboBox {
                     model: Logic.labels(Logic.SORTS)
@@ -119,6 +129,7 @@ SettingsPage {
             SwitchRow {
                 settingId: "sort_descending"
                 label: "Newest, largest or Z first"
+                iconName: "view-sort-descending"
                 highlight: page.highlight
                 value: page.config ? page.config.sort_descending === true : false
                 enabled: page.config !== null
@@ -127,6 +138,7 @@ SettingsPage {
             SwitchRow {
                 settingId: "wrap_around"
                 label: "After the last picture, start again"
+                iconName: "media-playlist-repeat"
                 highlight: page.highlight
                 value: page.config ? page.config.wrap_around === true : true
                 enabled: page.config !== null
@@ -135,6 +147,7 @@ SettingsPage {
             SwitchRow {
                 settingId: "show_thumbnails"
                 label: "Show thumbnails"
+                iconName: "view-preview"
                 highlight: page.highlight
                 value: page.config ? page.config.show_thumbnails === true : true
                 enabled: page.config !== null
@@ -148,6 +161,7 @@ SettingsPage {
             SettingRow {
                 settingId: "background"
                 label: "Background"
+                iconName: "preferences-desktop-color"
                 highlight: page.highlight
                 UqComboBox {
                     model: Logic.labels(Logic.BACKGROUNDS)
@@ -159,6 +173,7 @@ SettingsPage {
             SwitchRow {
                 settingId: "upscale_small"
                 label: "Enlarge small pictures to fit"
+                iconName: "zoom-fit-best"
                 highlight: page.highlight
                 value: page.config ? page.config.upscale_small === true : false
                 enabled: page.config !== null
@@ -172,6 +187,7 @@ SettingsPage {
             SettingRow {
                 settingId: "markup_save"
                 label: "Save mark-ups"
+                iconName: "document-save"
                 highlight: page.highlight
                 UqComboBox {
                     model: Logic.labels(Logic.MARKUP_SAVES)
@@ -183,6 +199,7 @@ SettingsPage {
             SwitchRow {
                 settingId: "confirm_delete"
                 label: "Ask before moving to the trash"
+                iconName: "user-trash"
                 highlight: page.highlight
                 value: page.config ? page.config.confirm_delete === true : false
                 enabled: page.config !== null
