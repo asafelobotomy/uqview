@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 — 2026-12-11
+
+- Menu entries come from uQ's shared controls (uq-qml 1.0.0), so they look and behave as in the other uQ apps.
+
 ## 0.3.1 — 2026-12-07
 
 - **Security: serde_json 1.0.157.** It fixes two advisories (RUSTSEC-2026-0649, RUSTSEC-2026-0650) in the JSON library uQview uses to read uQ's theme and its own settings.
