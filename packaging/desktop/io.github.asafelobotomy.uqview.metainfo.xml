@@ -37,6 +37,9 @@
     <mediatype>application/pdf</mediatype>
   </provides>
   <releases>
+    <release version="0.3.3" date="2026-12-11">
+      <description><p>An icon on every setting row in its uQ Settings page, and the page laid out like uQ's own.</p></description>
+    </release>
     <release version="0.3.2" date="2026-12-11">
       <description><p>Menu entries from uQ's shared controls.</p></description>
     </release>
