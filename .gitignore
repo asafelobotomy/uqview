@@ -1,3 +1,6 @@
 target/
 .flatpak-builder/
 packaging/flatpak/cargo-sources.json
+
+# Written by cxx-qt-build on every build, with this checkout's path
+.qmlls.ini
