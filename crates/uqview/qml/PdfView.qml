@@ -31,6 +31,9 @@ Item {
     property int hit: -1
     property bool searched: false
     property bool findOpen: false
+    // The link picked with L / Shift+L on page linkPage (-1: none); Return follows it.
+    property int link: -1
+    property int linkPage: -1
     // In full screen the bar comes back while the pointer is near the top.
     readonly property bool chrome: !fullscreen || reveal.active
 
@@ -145,11 +148,31 @@ Item {
             copyPageText();
         else if (k === Qt.Key_Menu || (k === Qt.Key_F10 && mods === Qt.ShiftModifier))
             pageMenu.popup(pv, pv.width / 2, pv.height / 3);
+        else if (k === Qt.Key_L && (mods === Qt.NoModifier || mods === Qt.ShiftModifier))
+            stepLink(mods === Qt.ShiftModifier ? -1 : 1);
+        else if ((k === Qt.Key_Return || k === Qt.Key_Enter) && link >= 0 && linkPage === page)
+            followLink(JSON.parse(doc.links(page))[link] || {});
+        else if (k === Qt.Key_Escape && link >= 0)
+            link = -1;
         else if (k === Qt.Key_Escape && findOpen)
             closeFind();
         else
             return false;
         return true;
+    }
+    function stepLink(d) {
+        var n = JSON.parse(doc.links(page)).length;
+        if (n === 0)
+            return notice("error", "Page " + (page + 1) + " has no links");
+        link = P.nextLink(linkPage === page ? link : -1, n, d);
+        linkPage = page;
+    }
+    function followLink(l) {
+        link = -1;
+        if (l.page !== undefined)
+            goTo(l.page, l.top);
+        else if (P.safeUrl(l.url))
+            Qt.openUrlExternally(l.url);
     }
     function copyPageText() {
         var t = doc.text(page);
@@ -293,24 +316,23 @@ Item {
                     }
                     Repeater {
                         model: JSON.parse(doc.links(slot.index))
-// uq-nav: not yet: a link inside a page is pointer-only (input-parity follow-up); Ctrl+G goes to a page by number
+// uq-nav: L and Shift+L pick the page's links in turn, Return follows the picked one (handleKey)
                         MouseArea {
+                            id: linkArea
                             required property var modelData
+                            required property int index
+                            readonly property bool picked: slot.index === pv.linkPage && index === pv.link
                             x: modelData.x * paper.width
                             y: modelData.y * paper.height
                             width: modelData.w * paper.width
                             height: modelData.h * paper.height
                             cursorShape: Qt.PointingHandCursor
                             hoverEnabled: true
-                            QQC2.ToolTip.visible: containsMouse && modelData.url !== undefined
+                            QQC2.ToolTip.visible: (containsMouse || picked) && modelData.url !== undefined
                             QQC2.ToolTip.text: modelData.url || ""
                             QQC2.ToolTip.delay: 600
-                            onClicked: {
-                                if (modelData.page !== undefined)
-                                    pv.goTo(modelData.page, modelData.top);
-                                else if (P.safeUrl(modelData.url))
-                                    Qt.openUrlExternally(modelData.url);
-                            }
+                            onClicked: pv.followLink(modelData)
+                            UqFocusRing { target: linkArea; shown: linkArea.picked }
                         }
                     }
 // uq-nav: the Menu key or Shift+F10 opens the same menu (handleKey)

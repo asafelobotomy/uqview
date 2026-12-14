@@ -37,6 +37,9 @@
     <mediatype>application/pdf</mediatype>
   </provides>
   <releases>
+    <release version="0.5.0" date="2026-12-14">
+      <description><p>Links inside a PDF page by keyboard: L and Shift+L pick them in turn, Return follows the picked one.</p></description>
+    </release>
     <release version="0.4.0" date="2026-12-14">
       <description><p>The keyboard alone, and a controller through uQ, reach every click: colour swatches in markup and a PDF page's menu.</p></description>
     </release>

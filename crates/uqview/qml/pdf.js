@@ -186,5 +186,12 @@ function formatDay(iso) {
     return d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
 }
 
+// The link to pick next on a page of `count` links: from `at` (-1: none yet) one step `d` (+1 or -1), wrapping round.
+function nextLink(at, count, d) {
+    if (count <= 0)
+        return -1;
+    return at < 0 ? (d > 0 ? 0 : count - 1) : (at + d + count) % count;
+}
+
 if (typeof module !== "undefined")
-    module.exports = { PX_PER_PT: PX_PER_PT, GAP: GAP, MIN: MIN, MAX: MAX, clamp: clamp, fitZoom: fitZoom, stepZoom: stepZoom, layout: layout, pageAt: pageAt, visible: visible, current: current, anchor: anchor, yOf: yOf, hitsOn: hitsOn, firstHitFrom: firstHitFrom, pageLabel: pageLabel, parsePage: parsePage, paperName: paperName, safeUrl: safeUrl, usefulTitle: usefulTitle, hitLabel: hitLabel, formatDay: formatDay };
+    module.exports = { PX_PER_PT: PX_PER_PT, GAP: GAP, MIN: MIN, MAX: MAX, clamp: clamp, fitZoom: fitZoom, stepZoom: stepZoom, layout: layout, pageAt: pageAt, visible: visible, current: current, anchor: anchor, yOf: yOf, hitsOn: hitsOn, firstHitFrom: firstHitFrom, pageLabel: pageLabel, parsePage: parsePage, paperName: paperName, safeUrl: safeUrl, usefulTitle: usefulTitle, hitLabel: hitLabel, formatDay: formatDay, nextLink: nextLink };
