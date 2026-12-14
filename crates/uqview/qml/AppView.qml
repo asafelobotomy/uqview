@@ -186,6 +186,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 x: modelData < 0 ? 0 : middle.width - width
                 HoverHandler { id: zone; cursorShape: Qt.PointingHandCursor }
+                // uq-nav: Left/Right, PageUp/PageDown and Space go to the previous and next image (Keys.onPressed above)
                 TapHandler { onTapped: app.go(parent.modelData) }
                 Rectangle {
                     anchors.centerIn: parent

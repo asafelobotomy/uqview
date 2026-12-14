@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-14
+
+- **Every click has a keyboard path**, so a mouse alone, a keyboard alone and a controller alone (which uQ turns into arrows, Return, Escape and Tab) do the same things:
+  - In markup, Tab reaches the colour swatches and Return or Space picks one, with uQ's focus ring.
+  - In a PDF, the Menu key or Shift+F10 opens the page menu (Copy this page's text, Fit width, Fit page) that a right-click opens.
+- CI: uQ's uq-nav kit (`scripts/check-uq-nav.sh`) fails the build on a click target the keyboard can't reach. Links inside a PDF page are still pointer-only.
+
 ## 0.3.3 — 2026-12-11
 
 - **Settings page looks like uQ's own.** An icon on every setting row in its uQ Settings page, and the page laid out like uQ's own.

@@ -34,3 +34,7 @@ files = ["crates/uqview/UqMenuItem.qml"]
 [uq-aur]
 version = "1.0.0"
 files = ["scripts/aur-files.sh"]
+
+[uq-nav]
+version = "1.0.0"
+files = ["crates/uqview/UqTapArea.qml", "crates/uqview/UqFocusRing.qml", "scripts/check-uq-nav.sh"]

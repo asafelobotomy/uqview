@@ -174,11 +174,11 @@ Rectangle {
                     border.color: mk.colour === modelData ? Theme.text : Theme.border
                     Accessible.role: Accessible.RadioButton
                     Accessible.name: "Colour " + modelData
-                    MouseArea {
+                    UqTapArea {
                         anchors.fill: parent
                         anchors.margins: -3
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: mk.colour = parent.modelData
+                        name: "Colour " + parent.modelData
+                        onActivated: mk.colour = parent.modelData
                     }
                 }
             }
