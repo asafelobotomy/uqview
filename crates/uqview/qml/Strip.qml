@@ -58,6 +58,7 @@ Rectangle {
                 Behavior on opacity { NumberAnimation { duration: Theme.motionFast; easing.type: Theme.easing } }
             }
             HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
+            // uq-nav: Left/Right, Home/End go through the same images (AppView Keys.onPressed)
             TapHandler { onTapped: strip.picked(cell.index) }
         }
     }

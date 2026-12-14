@@ -69,6 +69,7 @@ Rectangle {
                 Accessible.name: tab.title + (tab.unsaved ? ", marks not saved" : "")
 
                 HoverHandler { id: hover }
+                // uq-nav: Ctrl+Tab/Ctrl+Shift+Tab pick a tab and Ctrl+W closes it (Main.qml Shortcuts)
                 TapHandler { acceptedButtons: Qt.LeftButton; onTapped: bar.picked(t.index) }
                 TapHandler { acceptedButtons: Qt.MiddleButton; onTapped: bar.closeRequested(t.index) }
 

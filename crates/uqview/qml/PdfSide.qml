@@ -120,6 +120,7 @@ Rectangle {
                 font.family: Theme.fontUi
                 font.pointSize: Theme.smallSize
             }
+            // uq-nav: Left/Right, Home/End and Ctrl+G go to a page (PdfView.handleKey)
             TapHandler { onTapped: side.picked(cell.index, 0) }
         }
     }

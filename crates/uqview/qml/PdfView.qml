@@ -143,6 +143,8 @@ Item {
             sideOpen = !sideOpen;
         else if (ev.matches(StandardKey.Copy))
             copyPageText();
+        else if (k === Qt.Key_Menu || (k === Qt.Key_F10 && mods === Qt.ShiftModifier))
+            pageMenu.popup(pv, pv.width / 2, pv.height / 3);
         else if (k === Qt.Key_Escape && findOpen)
             closeFind();
         else
@@ -291,6 +293,7 @@ Item {
                     }
                     Repeater {
                         model: JSON.parse(doc.links(slot.index))
+// uq-nav: not yet: a link inside a page is pointer-only (input-parity follow-up); Ctrl+G goes to a page by number
                         MouseArea {
                             required property var modelData
                             x: modelData.x * paper.width
@@ -310,6 +313,7 @@ Item {
                             }
                         }
                     }
+// uq-nav: the Menu key or Shift+F10 opens the same menu (handleKey)
                     TapHandler {
                         acceptedButtons: Qt.RightButton
                         onTapped: pageMenu.popup()
@@ -334,6 +338,7 @@ Item {
         onActiveChanged: if (active) s0 = pv.scale
         onActiveScaleChanged: if (active) pv.zoomTo("", s0 * activeScale, centroid.position.x - flick.x, centroid.position.y)
     }
+// uq-nav: the Back and Forward buttons are Left/Right on the keyboard (handleKey)
     TapHandler {
         acceptedButtons: Qt.BackButton | Qt.ForwardButton
         onTapped: function (ev, button) { pv.stepRequested(button === Qt.BackButton ? -1 : 1); }

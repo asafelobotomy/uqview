@@ -225,6 +225,7 @@ Item {
             view.zoomTo(view.scale * f, ev.x, ev.y);
         }
     }
+// uq-nav: 0 or F fits the image, 1 shows it at actual size (AppView Keys.onPressed)
     TapHandler {
         acceptedButtons: Qt.LeftButton
         onDoubleTapped: function (ev) {
@@ -235,6 +236,7 @@ Item {
         }
         onTapped: view.activated()
     }
+// uq-nav: the Back and Forward buttons are Left/Right on the keyboard (AppView Keys.onPressed)
     TapHandler {
         acceptedButtons: Qt.BackButton | Qt.ForwardButton
         onTapped: function (ev, button) {
