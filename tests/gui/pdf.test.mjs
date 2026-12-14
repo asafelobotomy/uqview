@@ -100,3 +100,12 @@ test("only web and mail links open", () => {
   assert.ok(!P.safeUrl("javascript:alert(1)"));
   assert.ok(!P.safeUrl(undefined));
 });
+
+test("L walks a page's links and wraps round", () => {
+  assert.equal(P.nextLink(-1, 3, 1), 0);
+  assert.equal(P.nextLink(-1, 3, -1), 2);
+  assert.equal(P.nextLink(2, 3, 1), 0);
+  assert.equal(P.nextLink(0, 3, -1), 2);
+  assert.equal(P.nextLink(1, 3, 1), 2);
+  assert.equal(P.nextLink(-1, 0, 1), -1);
+});

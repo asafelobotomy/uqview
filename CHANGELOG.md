@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 — 2026-12-14
+
+- **Links inside a PDF page by keyboard** (and so by controller): **L** picks the page's next link and **Shift+L** the one before, with uQ's focus ring and the link's address shown; **Return** follows it (a page in the document, or a web or mail address), **Escape** drops the pick. Nothing in uQview is pointer-only any more.
+
 ## 0.4.0 — 2026-12-14
 
 - **Every click has a keyboard path**, so a mouse alone, a keyboard alone and a controller alone (which uQ turns into arrows, Return, Escape and Tab) do the same things:
