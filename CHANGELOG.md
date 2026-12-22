@@ -4,6 +4,10 @@
 
 - **Copy the text in a picture**: a new button beside Copy, or **T**, puts the words in the picture on the clipboard, or what a QR code in it says, and uQ's card shows what was read. Any format uQview opens works, turned the way it is shown. It is done on this computer by uQ's own reader (`uqctl read`, uQ 0.3.111 or newer, with `tesseract`), so the button only shows where uQ is.
 
+## 0.5.2 — 2026-12-22
+
+- Every problem this app can report has a way out in uQ's Settings › Problems: a button that fixes it, a page to open or a command to copy. A crash record can be read only by you.
+
 ## 0.5.1 — 2026-12-22
 
 - **Changed settings stand out.** On the app's page in uQ Settings, a setting that isn't at its default is tinted, and a button beside it says what the default is and puts it back.
