@@ -1,4 +1,5 @@
 .pragma library
+.import "uq-page.js" as UqPage
 
 // The uQview page's pure rules: what each answer of the `uqview` command means for the page.
 // No Qt calls (tests/uq/logic.test.mjs runs it under Node).
@@ -90,4 +91,20 @@ function problem(result) {
     if (result.output && result.output.error)
         return String(result.output.error);
     return result.error !== undefined ? String(result.error) : "";
+}
+
+// The rows that aren't at their default, {key: the default in words}, from the config's
+// `defaults` (none from an older uQview): Settings marks them.
+function changed(config) {
+    var words = {};
+    [["sort", SORTS], ["background", BACKGROUNDS], ["markup_save", MARKUP_SAVES]].forEach(function (w) {
+        words[w[0]] = [w[1].map(function (o) { return o.value; }), labels(w[1])];
+    });
+    return UqPage.changedFrom(UqPage.asSettings(config, config && config.defaults), words);
+}
+
+// The default of `key` as `config-set` takes it.
+function defaultArg(config, key) {
+    var d = config.defaults[key];
+    return typeof d === "boolean" ? onOff(d) : String(d);
 }

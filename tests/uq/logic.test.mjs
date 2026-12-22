@@ -56,3 +56,12 @@ test("the default app line", () => {
   assert.equal(L.defaultLine(L.defaultState({ code: 0, output: { default: true } }), true), "No app is set to open PDFs.");
   assert.equal(L.defaultLine(null, true), "Couldn't check which app opens PDFs.");
 });
+
+test("changed names the default of each row that isn't at it", () => {
+    const defaults = { sort: "name", wrap_around: true, background: "theme" };
+    const now = { sort: "date", wrap_around: false, background: "theme", defaults };
+    assert.deepEqual({ ...L.changed(now) }, { sort: "Name", wrap_around: "On" });
+    assert.equal(L.defaultArg(now, "wrap_around"), "on");
+    assert.equal(L.defaultArg(now, "sort"), "name");
+    assert.deepEqual({ ...L.changed(null) }, {});
+});

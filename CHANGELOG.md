@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Changed settings stand out.** On the app's page in uQ Settings, a setting that isn't at its default is tinted, and a button beside it says what the default is and puts it back.
+
 ## 0.5.0 — 2026-12-14
 
 - **Links inside a PDF page by keyboard** (and so by controller): **L** picks the page's next link and **Shift+L** the one before, with uQ's focus ring and the link's address shown; **Return** follows it (a page in the document, or a web or mail address), **Escape** drops the pick. Nothing in uQview is pointer-only any more.

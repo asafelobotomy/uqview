@@ -38,3 +38,7 @@ files = ["scripts/aur-files.sh"]
 [uq-nav]
 version = "1.0.0"
 files = ["crates/uqview/UqTapArea.qml", "crates/uqview/UqFocusRing.qml", "scripts/check-uq-nav.sh"]
+
+[uq-page]
+version = "1.1.0"
+files = ["uq/pages/uqview/uq-page.js"]
