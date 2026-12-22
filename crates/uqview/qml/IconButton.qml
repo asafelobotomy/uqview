@@ -52,6 +52,7 @@ QQC2.AbstractButton {
             QQC2.Label {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: b.showText || !ic.visible
+                textFormat: Text.PlainText
                 text: b.text !== "" ? b.text : b.tip
                 color: b.fg
                 font.family: Theme.fontUi

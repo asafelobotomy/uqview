@@ -329,7 +329,7 @@ Item {
                             cursorShape: Qt.PointingHandCursor
                             hoverEnabled: true
                             QQC2.ToolTip.visible: (containsMouse || picked) && modelData.url !== undefined
-                            QQC2.ToolTip.text: modelData.url || ""
+                            QQC2.ToolTip.text: (modelData.url || "").replace(/</g, "<\u2060")  // "<" + U+2060: this control would take text that looks like HTML as HTML.
                             QQC2.ToolTip.delay: 600
                             onClicked: pv.followLink(modelData)
                             UqFocusRing { target: linkArea; shown: linkArea.picked }

@@ -205,6 +205,7 @@ Item {
                     Behavior on opacity { NumberAnimation { duration: Theme.motionBase; easing.type: Theme.easing } }
                     QQC2.Label {
                         anchors.centerIn: parent
+                        textFormat: Text.PlainText
                         text: parent.parent.modelData < 0 ? "‹" : "›"
                         color: Theme.text
                         font.pixelSize: 26
@@ -220,6 +221,7 @@ Item {
             spacing: 12
             QQC2.Label {
                 Layout.alignment: Qt.AlignHCenter
+                textFormat: Text.PlainText
                 text: app.path === "" ? "No picture open" : "Couldn't show this picture"
                 color: Theme.text
                 font.family: Theme.fontUi
