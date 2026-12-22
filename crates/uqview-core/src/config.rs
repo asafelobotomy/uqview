@@ -187,6 +187,14 @@ impl Config {
         serde_json::to_value(self).unwrap_or_else(|_| json!({}))
     }
 
+    /// The settings with what a new install has under `defaults`, so uQ Settings can mark what
+    /// was changed.
+    pub fn to_json_with_defaults(&self) -> Value {
+        let mut v = self.to_json();
+        v["defaults"] = Self::default().to_json();
+        v
+    }
+
     /// Write the file (and its folder), atomically.
     pub fn save(&self, path: &Path) -> Result<(), ConfigError> {
         let io = |e: std::io::Error| ConfigError::Io(format!("{}: {e}", path.display()));
@@ -213,6 +221,16 @@ mod tests {
         assert_eq!(back, c);
         assert_eq!(c.to_json()["sort"], "date");
         assert_eq!(c.to_json()["show_thumbnails"], false);
+    }
+
+    #[test]
+    fn json_can_carry_the_defaults() {
+        let mut c = Config::default();
+        c.set("sort", "date").unwrap();
+        let v = c.to_json_with_defaults();
+        assert_eq!(v["sort"], "date");
+        assert_eq!(v["defaults"]["sort"], "name");
+        assert_eq!(v["defaults"]["show_thumbnails"], true);
     }
 
     #[test]
