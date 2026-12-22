@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 — 2026-12-22
+
+- **Copy the text in a picture**: a new button beside Copy, or **T**, puts the words in the picture on the clipboard, or what a QR code in it says, and uQ's card shows what was read. Any format uQview opens works, turned the way it is shown. It is done on this computer by uQ's own reader (`uqctl read`, in the uQ release that brings Copy text, with `tesseract`), so the button only shows where uQ is.
+
 ## 0.5.3 — 2026-12-22
 
 - **Scroll bars are thin and stay where you can see them.** Every list shows a thin scroll bar while there is more than fits, in uQ's colours and with room of its own, so it never covers a row. Settings › Look and layouts › Windows in uQ sets how wide it is and whether it hides until you scroll (uQ 0.3.112 or newer).

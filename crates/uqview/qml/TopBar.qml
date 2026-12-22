@@ -82,6 +82,15 @@ Rectangle {
             onClicked: app.backend.setWallpaper(app.path)
         }
         IconButton { iconName: "edit-copy"; tip: "Copy"; shortcut: "Ctrl+C"; enabled: app.path !== ""; onClicked: app.backend.copyImage(app.path) }
+        IconButton {
+            objectName: "copyText"
+            iconName: "edit-select-text"
+            tip: "Copy the text or QR code in it"
+            shortcut: "T"
+            visible: app.backend.canSetWallpaper
+            enabled: app.path !== "" && !viewer.failed
+            onClicked: app.copyText()
+        }
         IconButton { iconName: "user-trash"; tip: "Move to the trash"; shortcut: "Del"; enabled: app.path !== ""; onClicked: app.trashCurrent() }
         IconButton { iconName: "documentinfo"; tip: "Details"; shortcut: "I"; checkable: true; checked: app.showInfo; onClicked: app.showInfo = !app.showInfo }
         IconButton {
