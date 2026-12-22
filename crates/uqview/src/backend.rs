@@ -68,6 +68,10 @@ pub mod qobject {
         fn copy_image(self: Pin<&mut Backend>, path: &QString) -> bool;
         #[qinvokable]
         fn set_wallpaper(self: Pin<&mut Backend>, path: &QString);
+        /// Copy the words in a picture, or what a QR code in it says, with uQ's own reader
+        /// (`uqctl read`), which shows what it found.
+        #[qinvokable]
+        fn copy_text(self: Pin<&mut Backend>, path: &QString);
         /// `{width, height, format, frames, animated, size, modified}` (or `{error}`) as JSON.
         #[qinvokable]
         fn info(self: &Backend, path: &QString) -> QString;

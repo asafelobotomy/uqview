@@ -45,6 +45,11 @@ Item {
         else
             backend.trash(path);
     }
+    // uQ reads it (its card says what was found), so only where uQ is.
+    function copyText() {
+        if (path !== "" && !isPdf && !viewer.failed && backend.canSetWallpaper)
+            backend.copyText(path);
+    }
     function startMarkup() {
         if (path !== "" && !isPdf && !viewer.failed)
             marking = true;
@@ -113,6 +118,8 @@ Item {
             backend.undo();
         else if (k === Qt.Key_M && mods === Qt.NoModifier)
             startMarkup();
+        else if (k === Qt.Key_T && mods === Qt.NoModifier)
+            copyText();
         else if (k === Qt.Key_I && mods === Qt.NoModifier)
             showInfo = !showInfo;
         else if (k === Qt.Key_F11)

@@ -17,6 +17,41 @@ use super::qobject::Backend;
 use super::{display_name, encode, path_of};
 use crate::app::ffi;
 
+/// Hands the picture to `uqctl read file`, which takes PNG: a copy the way it is shown (turned
+/// upright, any format), in the session's own private folder and gone again afterwards.
+fn read_text(path: &str) -> Result<(), String> {
+    let uqctl = wallpaper::uqctl().ok_or("it needs uQ")?;
+    let dir = std::env::var_os("XDG_RUNTIME_DIR").map_or_else(std::env::temp_dir, Into::into);
+    let png = dir.join(format!(
+        "uqview-read-{}-{:?}.png",
+        std::process::id(),
+        std::thread::current().id()
+    ));
+    let err = ffi::uqview_render_markup(path, "{}", &png.to_string_lossy(), false);
+    let said = if err.is_empty() {
+        Command::new(uqctl)
+            .args(["read", "file", "--"])
+            .arg(&png)
+            .stdin(Stdio::null())
+            .output()
+            .map_err(|e| e.to_string())
+    } else {
+        Err(err.to_string())
+    };
+    let _ = std::fs::remove_file(&png);
+    let out = said?;
+    if out.status.success() {
+        return Ok(());
+    }
+    let err = String::from_utf8_lossy(&out.stderr);
+    Err(if err.contains("unrecognized subcommand") {
+        "this needs a newer uQ".into()
+    } else {
+        let line = err.lines().last().unwrap_or("").trim();
+        line.trim_start_matches("uqctl read: ").to_string()
+    })
+}
+
 impl Backend {
     pub(crate) fn trash(mut self: Pin<&mut Self>, path: &QString) {
         let p = path_of(path);
@@ -143,6 +178,20 @@ impl Backend {
             let _ = qt.queue(move |mut b| {
                 b.as_mut()
                     .notice(QString::from(&kind), QString::from(&text))
+            });
+        });
+    }
+
+    pub(crate) fn copy_text(self: Pin<&mut Self>, path: &QString) {
+        let p = path.to_string();
+        let qt = self.qt_thread();
+        std::thread::spawn(move || {
+            let Err(why) = read_text(&p) else { return };
+            let _ = qt.queue(move |mut b| {
+                b.as_mut().notice(
+                    QString::from("error"),
+                    QString::from(&format!("Couldn't copy the text: {why}")),
+                )
             });
         });
     }

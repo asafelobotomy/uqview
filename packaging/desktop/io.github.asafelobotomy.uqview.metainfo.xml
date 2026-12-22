@@ -37,6 +37,9 @@
     <mediatype>application/pdf</mediatype>
   </provides>
   <releases>
+    <release version="0.6.0" date="2026-12-22">
+      <description><p>T, or a new button, copies the text in a picture or what a QR code in it says (on uQ).</p></description>
+    </release>
     <release version="0.5.0" date="2026-12-14">
       <description><p>Links inside a PDF page by keyboard: L and Shift+L pick them in turn, Return follows the picked one.</p></description>
     </release>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 — 2026-12-22
+
+- **Copy the text in a picture**: a new button beside Copy, or **T**, puts the words in the picture on the clipboard, or what a QR code in it says, and uQ's card shows what was read. Any format uQview opens works, turned the way it is shown. It is done on this computer by uQ's own reader (`uqctl read`, uQ 0.3.110 or newer, with `tesseract`), so the button only shows where uQ is.
+
 ## 0.5.0 — 2026-12-14
 
 - **Links inside a PDF page by keyboard** (and so by controller): **L** picks the page's next link and **Shift+L** the one before, with uQ's focus ring and the link's address shown; **Return** follows it (a page in the document, or a web or mail address), **Escape** drops the pick. Nothing in uQview is pointer-only any more.
