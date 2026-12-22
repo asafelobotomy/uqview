@@ -90,6 +90,7 @@ Rectangle {
             }
             contentItem: QQC2.Label {
                 leftPadding: caseBox.indicator.width + caseBox.spacing
+                textFormat: Text.PlainText
                 text: caseBox.text
                 color: Theme.text
                 font.family: Theme.fontUi

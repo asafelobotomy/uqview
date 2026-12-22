@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 — 2026-12-22
+
+- **Text from outside, such as a file name or a PDF bookmark, is shown as plain text.** Before, text written like a web page could make the app load a picture from the internet.
+
 ## 0.6.0 — 2026-12-22
 
 - **Copy the text in a picture**: a new button beside Copy, or **T**, puts the words in the picture on the clipboard, or what a QR code in it says, and uQ's card shows what was read. Any format uQview opens works, turned the way it is shown. It is done on this computer by uQ's own reader (`uqctl read`, in the uQ release that brings Copy text, with `tesseract`), so the button only shows where uQ is.

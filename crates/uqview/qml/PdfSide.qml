@@ -44,6 +44,7 @@ Rectangle {
             hovered: tb.hovered
         }
         contentItem: QQC2.Label {
+            textFormat: Text.PlainText
             text: tb.text
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -115,6 +116,7 @@ Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.top: thumb.bottom
                 anchors.topMargin: 4
+                textFormat: Text.PlainText
                 text: String(cell.index + 1)
                 color: cell.index === side.current ? Theme.text : Theme.textMuted
                 font.family: Theme.fontUi
@@ -156,6 +158,7 @@ Rectangle {
                     textFormat: Text.PlainText
                 }
                 QQC2.Label {
+                    textFormat: Text.PlainText
                     text: entry.modelData.page >= 0 ? String(entry.modelData.page + 1) : ""
                     color: Theme.textMuted
                     font.family: Theme.fontUi

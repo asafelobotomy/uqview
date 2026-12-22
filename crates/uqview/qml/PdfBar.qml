@@ -103,6 +103,7 @@ Rectangle {
         }
         QQC2.Label {
             Layout.rightMargin: 6
+            textFormat: Text.PlainText
             text: bar.ready ? "of " + bar.doc.pageCount : ""
             color: Theme.textMuted
             font.family: Theme.fontUi
