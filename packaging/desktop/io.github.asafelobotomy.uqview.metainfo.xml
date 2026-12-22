@@ -37,6 +37,9 @@
     <mediatype>application/pdf</mediatype>
   </provides>
   <releases>
+    <release version="0.5.2" date="2026-12-22">
+      <description><p>Every problem uQview reports in uQ comes with a way to fix it: a button, a page to open or a command to copy.</p></description>
+    </release>
     <release version="0.5.1" date="2026-12-22">
       <description><p>Settings that are not at their default are highlighted, with a button that puts the default back.</p></description>
     </release>
