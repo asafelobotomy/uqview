@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Every problem this app can report has a way out in uQ's Settings › Problems (uQ 0.3.110): a button that fixes it, a page to open or a command to copy. A crash record can be read only by you.
+
 ## 0.5.0 — 2026-12-14
 
 - **Links inside a PDF page by keyboard** (and so by controller): **L** picks the page's next link and **Shift+L** the one before, with uQ's focus ring and the link's address shown; **Return** follows it (a page in the document, or a web or mail address), **Escape** drops the pick. Nothing in uQview is pointer-only any more.
