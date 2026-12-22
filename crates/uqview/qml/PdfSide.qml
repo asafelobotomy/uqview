@@ -86,12 +86,12 @@ Rectangle {
         clip: true
         model: side.visible ? side.pages.length : 0
         cacheBuffer: 400
-        QQC2.ScrollBar.vertical: QQC2.ScrollBar {}
+        QQC2.ScrollBar.vertical: UqScrollBar {}
         delegate: Item {
             id: cell
             required property int index
             readonly property var size: side.pages[index] || [612, 792]
-            width: thumbs.width
+            width: thumbs.width - thumbs.QQC2.ScrollBar.vertical.room
             height: thumb.height + 30
             PdfPage {
                 id: thumb
@@ -135,11 +135,11 @@ Rectangle {
         visible: side.tab === "contents"
         clip: true
         model: side.outline
-        QQC2.ScrollBar.vertical: QQC2.ScrollBar {}
+        QQC2.ScrollBar.vertical: UqScrollBar {}
         delegate: QQC2.ItemDelegate {
             id: entry
             required property var modelData
-            width: contents.width
+            width: contents.width - contents.QQC2.ScrollBar.vertical.room
             enabled: modelData.page >= 0
             leftPadding: 12 + modelData.depth * 14
             background: UqPick { radius: 0; hovered: entry.hovered; focused: entry.visualFocus }

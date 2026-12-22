@@ -262,8 +262,8 @@ Item {
         contentHeight: Math.max(height, pv.lay.height)
         boundsBehavior: Flickable.StopAtBounds
         flickDeceleration: 4000
-        QQC2.ScrollBar.vertical: QQC2.ScrollBar { policy: QQC2.ScrollBar.AsNeeded }
-        QQC2.ScrollBar.horizontal: QQC2.ScrollBar { policy: QQC2.ScrollBar.AsNeeded }
+        QQC2.ScrollBar.vertical: UqScrollBar {}
+        QQC2.ScrollBar.horizontal: UqScrollBar {}
 
         WheelHandler {
             // Ctrl + wheel zooms around the pointer; plain scrolling is the Flickable's own.

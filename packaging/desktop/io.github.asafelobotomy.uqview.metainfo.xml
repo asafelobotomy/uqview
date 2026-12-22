@@ -40,6 +40,9 @@
     <release version="0.6.0" date="2026-12-22">
       <description><p>T, or a new button, copies the text in a picture or what a QR code in it says (on uQ).</p></description>
     </release>
+    <release version="0.5.3" date="2026-12-22">
+      <description><p>Scroll bars are thin and stay in sight while there is more to scroll to, and follow uQ's settings for them.</p></description>
+    </release>
     <release version="0.5.2" date="2026-12-22">
       <description><p>Every problem uQview reports in uQ comes with a way to fix it: a button, a page to open or a command to copy.</p></description>
     </release>
