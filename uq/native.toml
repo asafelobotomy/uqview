@@ -1,11 +1,11 @@
 # uQ kits this repo vendors unchanged (uQ's native/README.md). CI: scripts/check-uq-native.sh
 
 [uq-consts]
-version = "1.2.0"
+version = "1.3.0"
 files = ["crates/uqview/UqThemeBase.qml", "crates/uqview/UqPick.qml"]
 
 [uq-theme]
-version = "1.2.0"
+version = "1.4.0"
 files = ["crates/uqview/src/uq_theme.rs"]
 
 [uq-diag]
@@ -27,9 +27,9 @@ version = "1.0.0"
 files = ["crates/uqview/UqCopy.qml"]
 
 [uq-qml]
-version = "1.0.0"
+version = "1.1.0"
 # IconButton and Toast stay uQview's own (text buttons, Undo toasts).
-files = ["crates/uqview/UqMenuItem.qml"]
+files = ["crates/uqview/UqMenuItem.qml", "crates/uqview/UqScrollBar.qml"]
 
 [uq-aur]
 version = "1.0.0"

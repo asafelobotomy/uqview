@@ -36,6 +36,7 @@ fn main() {
         QmlFile::from("UqTapArea.qml"),
         // uQ's uq-qml kit: beside Theme.qml and UqPick.qml, which it uses unimported.
         QmlFile::from("UqMenuItem.qml"),
+        QmlFile::from("UqScrollBar.qml"),
     ]);
     let mut builder = CxxQtBuilder::new_qml_module(module);
     for dir in &poppler.include_paths {
