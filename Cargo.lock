@@ -782,7 +782,7 @@ checksum = "7dd6e30e90baa6f72411720665d41d89b9a3d039dc45b8faea1ddd07f617f6af"
 
 [[package]]
 name = "uqview"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "cxx",
  "cxx-gen",
@@ -799,7 +799,7 @@ dependencies = [
 
 [[package]]
 name = "uqview-core"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "serde",
  "serde_json",
