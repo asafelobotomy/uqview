@@ -13,6 +13,8 @@ SettingsPage {
     property var theme
     property string highlight
     property var config: null
+    /// The rows that aren't at their default: Settings marks them and puts one back.
+    readonly property var changedSettings: Logic.changed(page.config)
     property var defaults: undefined
     property string failure: ""
     property bool dead: false
@@ -24,6 +26,9 @@ SettingsPage {
         if (c !== null)
             page.config = c;
         page.failure = Logic.problem(result);
+    }
+    function resetSetting(settingId) {
+        page.set(settingId, Logic.defaultArg(page.config, settingId));
     }
     function set(key, value) {
         if (!page.ctx)

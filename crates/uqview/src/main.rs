@@ -62,7 +62,7 @@ fn main() {
 fn config_show(json: bool) {
     let c = Config::load(config::path().as_deref());
     if json {
-        println!("{}", c.to_json());
+        println!("{}", c.to_json_with_defaults());
     } else {
         print!("{}", c.to_toml());
     }
@@ -79,7 +79,7 @@ fn config_set(json: bool, key: &str, value: &str) {
     if json {
         println!(
             "{}",
-            serde_json::json!({ "ok": true, "config": c.to_json() })
+            serde_json::json!({ "ok": true, "config": c.to_json_with_defaults() })
         );
     }
 }
