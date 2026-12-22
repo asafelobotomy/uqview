@@ -15,7 +15,7 @@ codes = "uq/diag/uqview.toml"
 sources = ["crates"]
 
 [uq-loc]
-version = "1.0.0"
+version = "1.0.1"
 files = ["scripts/check-loc.sh"]
 
 [uq-pagetest]
@@ -36,9 +36,13 @@ version = "1.0.0"
 files = ["scripts/aur-files.sh"]
 
 [uq-nav]
-version = "1.0.0"
+version = "1.0.1"
 files = ["crates/uqview/UqTapArea.qml", "crates/uqview/UqFocusRing.qml", "scripts/check-uq-nav.sh"]
 
 [uq-page]
 version = "1.1.0"
 files = ["uq/pages/uqview/uq-page.js"]
+
+[uq-speed]
+version = "1.0.0"
+files = ["scripts/check-uq-speed.py"]
