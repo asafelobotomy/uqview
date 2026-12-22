@@ -2,7 +2,11 @@
 
 ## 0.6.0 — 2026-12-22
 
-- **Copy the text in a picture**: a new button beside Copy, or **T**, puts the words in the picture on the clipboard, or what a QR code in it says, and uQ's card shows what was read. Any format uQview opens works, turned the way it is shown. It is done on this computer by uQ's own reader (`uqctl read`, uQ 0.3.110 or newer, with `tesseract`), so the button only shows where uQ is.
+- **Copy the text in a picture**: a new button beside Copy, or **T**, puts the words in the picture on the clipboard, or what a QR code in it says, and uQ's card shows what was read. Any format uQview opens works, turned the way it is shown. It is done on this computer by uQ's own reader (`uqctl read`, uQ 0.3.111 or newer, with `tesseract`), so the button only shows where uQ is.
+
+## 0.5.1 — 2026-12-22
+
+- **Changed settings stand out.** On the app's page in uQ Settings, a setting that isn't at its default is tinted, and a button beside it says what the default is and puts it back.
 
 ## 0.5.0 — 2026-12-14
 

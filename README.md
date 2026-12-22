@@ -20,7 +20,7 @@ marking up screenshots.
   clipboard. What's saved is drawn by the same code as the preview, at the picture's full size.
 - **Set as wallpaper** straight into uQ (`uqctl wallpaper set`), so Settings › Wallpaper shows it.
 - **Copy the text in a picture** (`T`), or what a QR code in it says, with uQ's own reader
-  (`uqctl read`, uQ 0.3.110 or newer; `tesseract` reads the words, on this computer).
+  (`uqctl read`, uQ 0.3.111 or newer; `tesseract` reads the words, on this computer).
 - **Copy** (`Ctrl+C`, the picture and its file), **move to the trash** (`Del`) with Undo,
   **details** (`I`), **show in folder**, full screen (`F11`), drag and drop.
 - **PDFs**: pages one under another, drawn by poppler off the window's thread (only those in
