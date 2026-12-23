@@ -69,7 +69,7 @@ Rectangle {
         QQC2.CheckBox {
             id: caseBox
             text: "Match case"
-            focusPolicy: Qt.NoFocus
+            focusPolicy: Qt.TabFocus
             onToggled: if (find.asked !== "") find.next(1)
             indicator: Rectangle {
                 x: caseBox.leftPadding
@@ -78,7 +78,8 @@ Rectangle {
                 implicitHeight: 18
                 radius: 4
                 color: caseBox.checked ? Theme.accent : Theme.bg
-                border.color: caseBox.checked ? Theme.accent : Theme.border
+                border.color: caseBox.visualFocus ? Theme.text : caseBox.checked ? Theme.accent : Theme.border
+                border.width: caseBox.visualFocus ? 2 : 1
                 QQC2.Label {
                     anchors.centerIn: parent
                     visible: caseBox.checked

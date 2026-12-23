@@ -13,6 +13,8 @@ Rectangle {
     property bool fullscreen: false
     property bool findOpen: false
     signal findRequested()
+    // The keyboard is on one of its buttons: it stays in sight in full screen.
+    readonly property bool hasKeys: L.isInside(Window.activeFocusItem, [bar])
 
     readonly property var doc: view.doc
     readonly property bool ready: doc.status === "ready"

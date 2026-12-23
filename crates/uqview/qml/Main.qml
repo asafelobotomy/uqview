@@ -162,6 +162,7 @@ Window {
             onPicked: function (i) { win.show(i); }
             onCloseRequested: function (i) { win.closeTab(i); }
             onNewRequested: dialog.open()
+            Keys.onEscapePressed: if (win.tab) win.tab.view.refocus()
         }
 
         StackLayout {
@@ -233,6 +234,13 @@ Window {
 
     // Back in the window after a while away: the folder may have changed.
     onActiveChanged: if (active && tab) tab.backend.reload()
+
+    // A focused button that hides or can't be pressed any more leaves the keys with nothing on
+    // screen: the picture takes them.
+    readonly property bool keysLost: active && (!activeFocusItem || activeFocusItem === contentItem
+                                                || !activeFocusItem.parent || !activeFocusItem.visible)
+    onKeysLostChanged: Qt.callLater(keepKeys)
+    function keepKeys() { if (keysLost && tab) tab.view.refocus(); }
 
     // A setting changed in one tab (sort order, thumbnails) applies to every tab.
     Connections {

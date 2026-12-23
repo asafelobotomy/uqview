@@ -35,13 +35,16 @@ Rectangle {
         Layout.fillWidth: true
         implicitHeight: 30
         hoverEnabled: true
-        focusPolicy: Qt.NoFocus
+        focusPolicy: Qt.TabFocus
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
         onClicked: side.tab = key
         background: UqPick {
             id: tabPick
             radius: Math.max(4, Theme.radiusControl)
             selected: side.tab === tb.key
             hovered: tb.hovered
+            focused: tb.visualFocus
         }
         contentItem: QQC2.Label {
             textFormat: Text.PlainText

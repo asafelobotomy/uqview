@@ -5,6 +5,7 @@ import QtQuick.Controls.impl as QQCImpl
 
 // A flat toolbar button: a theme icon (or a short text), a tooltip with its shortcut, and the
 // accent fill when `checked`. `primary` fills it with the accent and shows the text beside it.
+// Tab reaches it (a click leaves the keyboard with the picture); Space or Enter presses it.
 QQC2.AbstractButton {
     id: b
 
@@ -13,25 +14,38 @@ QQC2.AbstractButton {
     property string shortcut: ""
     property bool primary: false
     property bool showText: primary
-    property color fg: primary || checked ? Theme.accentText : Theme.text
+    readonly property bool filled: primary || checked
+    property color fg: filled ? Theme.accentText : Theme.text
 
     implicitHeight: 34
     implicitWidth: showText || !ic.visible ? row.implicitWidth + 20 : 34
-    focusPolicy: Qt.NoFocus
+    focusPolicy: Qt.TabFocus
+    Keys.onReturnPressed: click()
+    Keys.onEnterPressed: click()
     hoverEnabled: true
     opacity: enabled ? 1 : 0.4
     Accessible.name: b.tip !== "" ? b.tip : b.text
 
-    QQC2.ToolTip.visible: hovered && tip !== "" && !showText
+    QQC2.ToolTip.visible: (hovered || visualFocus) && tip !== "" && !showText
     QQC2.ToolTip.delay: 500
     QQC2.ToolTip.text: shortcut !== "" ? tip + "  (" + shortcut + ")" : tip
 
     background: Rectangle {
         radius: Math.max(4, Theme.radiusControl)
-        color: b.primary || b.checked ? (b.hovered ? Qt.lighter(Theme.accent, 1.1) : Theme.accent)
+        color: b.filled ? (b.hovered ? Qt.lighter(Theme.accent, 1.1) : Theme.accent)
              : (b.down ? Theme.overlay : (b.hovered ? Theme.surfaceAlt : "transparent"))
         Behavior on color { ColorAnimation { duration: Theme.motionFast } }
-        border.color: b.visualFocus ? Theme.accent : "transparent"
+        // Inside the edge on an accent fill, where an accent ring would not show.
+        Rectangle {
+            objectName: "focusRing"
+            anchors.fill: parent
+            anchors.margins: b.filled ? 2 : 0
+            visible: b.visualFocus
+            radius: parent.radius
+            color: "transparent"
+            border.color: b.filled ? Theme.accentText : Theme.accent
+            border.width: 2
+        }
     }
     contentItem: Item {
         Row {

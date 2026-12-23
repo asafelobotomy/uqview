@@ -20,7 +20,7 @@ Item {
     readonly property var info: path !== "" ? JSON.parse(backend.info(path)) : ({})
     // A PDF shows in its own view (PdfView) with its own bar.
     readonly property bool isPdf: L.isPdf(path)
-    readonly property bool chrome: !fullscreen || reveal.active
+    readonly property bool chrome: !fullscreen || reveal.active || L.isInside(Window.activeFocusItem, [bar, strip])
     // Mark up is open with marks not yet saved: closing this tab or the window asks first.
     readonly property bool unsaved: marking && markup.dirty
 
@@ -85,6 +85,12 @@ Item {
     Keys.onPressed: function (ev) {
         if (marking)
             return;
+        // Esc on a toolbar button gives the keyboard back to the picture first.
+        if (ev.key === Qt.Key_Escape && !activeFocus) {
+            forceActiveFocus();
+            ev.accepted = true;
+            return;
+        }
         if (isPdf && pdf.item && pdf.item.handleKey(ev)) {
             ev.accepted = true;
             return;
@@ -139,6 +145,10 @@ Item {
         anchors.fill: parent
         color: fullscreen ? "#000000" : Theme.bg
     }
+
+    // A click on the picture or the page takes the keyboard back from a toolbar button.
+    // uq-nav: Esc does the same (Keys.onPressed above)
+    TapHandler { enabled: !app.marking; onTapped: app.forceActiveFocus() }
 
     // In full screen the bars come back while the pointer is near the top or bottom edge.
     HoverHandler {
@@ -302,6 +312,7 @@ Item {
             onFullscreenToggled: app.fullscreenToggled()
             onQuitRequested: app.quitRequested()
             onStepRequested: function (dir) { app.go(dir); }
+            onPageClicked: app.forceActiveFocus()
             onTrashRequested: app.trashCurrent()
             onShowInFolder: app.backend.showInFolder(app.path)
             onNotice: function (kind, text) { toast.show(kind, text); }
