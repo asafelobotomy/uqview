@@ -256,5 +256,13 @@ function cycle(i, n, dir) {
     return n > 0 ? ((i + dir) % n + n) % n : -1;
 }
 
+// Whether `item` is one of `roots` or somewhere inside one.
+function isInside(item, roots) {
+    for (; item; item = item.parent)
+        if (roots.indexOf(item) >= 0)
+            return true;
+    return false;
+}
+
 if (typeof module !== "undefined")
-    module.exports = { STEPS: STEPS, fitScale: fitScale, stepZoom: stepZoom, zoomAround: zoomAround, clampPos: clampPos, step: step, baseName: baseName, fileUrl: fileUrl, counter: counter, percent: percent, dims: dims, formatDate: formatDate, unit: unit, strokeWidth: strokeWidth, textSize: textSize, badgeSize: badgeSize, TOOLS: TOOLS, toolByKey: toolByKey, nextNumber: nextNumber, begin: begin, extend: extend, worthKeeping: worthKeeping, cropFrom: cropFrom, document: document, afterClose: afterClose, findShown: findShown, cycle: cycle, isPdf: isPdf };
+    module.exports = { STEPS: STEPS, fitScale: fitScale, stepZoom: stepZoom, zoomAround: zoomAround, clampPos: clampPos, step: step, baseName: baseName, fileUrl: fileUrl, counter: counter, percent: percent, dims: dims, formatDate: formatDate, unit: unit, strokeWidth: strokeWidth, textSize: textSize, badgeSize: badgeSize, TOOLS: TOOLS, toolByKey: toolByKey, nextNumber: nextNumber, begin: begin, extend: extend, worthKeeping: worthKeeping, cropFrom: cropFrom, document: document, afterClose: afterClose, findShown: findShown, cycle: cycle, isPdf: isPdf, isInside: isInside };

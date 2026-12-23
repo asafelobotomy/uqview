@@ -107,7 +107,9 @@ Rectangle {
     Keys.onPressed: function (ev) {
         if (textEdit.visible)
             return;
-        if (ev.key === Qt.Key_Escape) {
+        if (ev.key === Qt.Key_Escape && !activeFocus) {
+            forceActiveFocus();
+        } else if (ev.key === Qt.Key_Escape) {
             cancel();
         } else if (ev.matches(StandardKey.Undo)) {
             undo();

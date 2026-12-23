@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0 — 2026-12-23
+
+- **Every button can be reached with the keyboard.** Tab goes through the toolbar, Mark up's tools and the buttons over a PDF, and a ring shows where you are. Enter or Space presses one; Escape, or a click on the picture, gives it the keyboard back. In full screen the bar stays in sight while you are on it.
+
 ## 0.6.1 — 2026-12-22
 
 - **Text from outside, such as a file name or a PDF bookmark, is shown as plain text.** Before, text written like a web page could make the app load a picture from the internet.

@@ -34,11 +34,10 @@ Item {
     // The link picked with L / Shift+L on page linkPage (-1: none); Return follows it.
     property int link: -1
     property int linkPage: -1
-    // In full screen the bar comes back while the pointer is near the top.
-    readonly property bool chrome: !fullscreen || reveal.active
 
     signal openRequested()
     signal fullscreenToggled()
+    signal pageClicked()
     signal quitRequested()
     signal stepRequested(int dir)
     signal trashRequested()
@@ -213,7 +212,8 @@ Item {
         z: 2
         anchors.left: parent.left
         anchors.right: parent.right
-        y: pv.chrome ? 0 : -height
+        // In full screen the bar comes back while the pointer is near the top, or the keyboard on it.
+        y: !pv.fullscreen || reveal.active || hasKeys ? 0 : -height
         Behavior on y { NumberAnimation { duration: Theme.motionBase; easing.type: Theme.easing } }
         view: pv
         fullscreen: pv.fullscreen
@@ -337,8 +337,9 @@ Item {
                     }
 // uq-nav: the Menu key or Shift+F10 opens the same menu (handleKey)
                     TapHandler {
-                        acceptedButtons: Qt.RightButton
-                        onTapped: pageMenu.popup()
+                        // A click takes the keyboard back from the bar.
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        onTapped: (ev, button) => button === Qt.RightButton ? pageMenu.popup() : pv.pageClicked()
                     }
                 }
             }

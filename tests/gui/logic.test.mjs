@@ -108,3 +108,12 @@ test("PDFs show in the PDF view", () => {
   assert.ok(!L.isPdf("/a/pdf.png"));
   assert.ok(!L.isPdf(""));
 });
+
+test("isInside", () => {
+  const bar = { parent: { parent: null } };
+  const button = { parent: { parent: bar } };
+  assert.equal(L.isInside(button, [{}, bar]), true);
+  assert.equal(L.isInside(bar, [bar]), true);
+  assert.equal(L.isInside(bar, [button]), false);
+  assert.equal(L.isInside(null, [bar]), false);
+});

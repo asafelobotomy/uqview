@@ -30,6 +30,8 @@ marking up screenshots.
   contents and details, links inside the PDF and to the web (only `http`, `https` and `mailto`
   open), locked PDFs ask for their password, `Ctrl+C` or right-click copies a page's text, and a
   PDF rewritten on disk reloads in place.
+- **Keyboard only**: Tab goes through every button, Enter or Space presses one, Escape goes back to
+  the picture.
 - **uQ theme**: colours, corner radius, fonts and icon theme follow uQ's theme live; elsewhere it
   follows the desktop palette.
 - **uQ Settings page** (Apps › uQview): make uQview the default app for pictures and for PDFs, the order of pictures,
