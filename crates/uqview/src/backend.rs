@@ -88,6 +88,9 @@ pub mod qobject {
         fn config_set(self: Pin<&mut Backend>, key: &QString, value: &QString) -> bool;
         #[qinvokable]
         fn show_in_folder(self: &Backend, path: &QString);
+        /// Open uQview's page in uQ Settings (`uqctl settings uqview`). False without uQ.
+        #[qinvokable]
+        fn open_settings(self: &Backend) -> bool;
 
         /// `kind` is "ok", "error" or "trashed" (the last offers Undo).
         #[qsignal]

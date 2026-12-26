@@ -12,7 +12,8 @@ marks are stored in picture pixels and drawn by `cpp/paint.cpp` only; keep every
 lines of code (`scripts/check-loc.sh`). Never touch a poppler document from two threads at once.
 Verify: `cargo fmt --all --check && cargo clippy --all-targets -- -D warnings && cargo test`,
 `node --test tests/*/*.test.mjs`, and on Arch `cargo clippy -p uqview -- -D warnings` (needs
-`poppler-qt6`).
+`poppler-qt6`) and `sh tests/gui/turn.sh target/debug/uqview` (Xvfb, xdotool). A new key goes in
+`qml/KeysHelp.qml` too.
 
 Releasing: bump `version` in Cargo.toml (and CHANGELOG) in a PR; merging it makes
 `tag-release.yml` tag it and start `release.yml`, whose `aur` job uploads the AUR files.

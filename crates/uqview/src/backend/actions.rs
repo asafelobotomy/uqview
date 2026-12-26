@@ -281,6 +281,27 @@ impl Backend {
         true
     }
 
+    pub(crate) fn open_settings(&self) -> bool {
+        let Some(uqctl) = wallpaper::uqctl() else {
+            return false;
+        };
+        let child = Command::new(uqctl)
+            .args(["settings", "uqview"])
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn();
+        match child {
+            Ok(mut c) => {
+                std::thread::spawn(move || {
+                    let _ = c.wait();
+                });
+                true
+            }
+            Err(_) => false,
+        }
+    }
+
     pub(crate) fn show_in_folder(&self, path: &QString) {
         let p = path_of(path);
         let uri = format!("file://{}", encode(&p.to_string_lossy()));

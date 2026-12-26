@@ -228,6 +228,14 @@ Window {
         }
     }
 
+    KeysHelp {
+        id: keysHelp
+        parent: QQC2.Overlay.overlay
+        onClosed: if (win.tab) win.tab.view.refocus()
+    }
+    function showKeys() { keysHelp.open(); }
+    Shortcut { sequences: ["F1"]; onActivated: win.showKeys() }
+    Shortcut { sequences: ["Ctrl+,"]; enabled: win.tab !== null; onActivated: win.tab.view.openSettings() }
     Shortcut { sequences: [StandardKey.Close]; onActivated: win.closeTab(stack.currentIndex) }
     Shortcut { sequences: ["Ctrl+Tab", "Ctrl+PgDown"]; enabled: model.count > 1; onActivated: win.show(L.cycle(stack.currentIndex, model.count, 1)) }
     Shortcut { sequences: ["Ctrl+Shift+Tab", "Ctrl+Backtab", "Ctrl+PgUp"]; enabled: model.count > 1; onActivated: win.show(L.cycle(stack.currentIndex, model.count, -1)) }

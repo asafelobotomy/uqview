@@ -13,6 +13,7 @@ fn main() {
         "qml/InfoPanel.qml",
         "qml/Toast.qml",
         "qml/IconButton.qml",
+        "qml/KeysHelp.qml",
         "qml/logic.js",
         "qml/PdfView.qml",
         "qml/PdfBar.qml",

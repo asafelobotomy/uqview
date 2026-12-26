@@ -47,7 +47,7 @@ jobs:
       - name: Install the toolchain and Qt 6
         run: |
           pacman -Syu --noconfirm --needed git rust clang base-devel qt6-base qt6-declarative qt6-svg \
-            qt6-imageformats poppler-qt6 breeze-icons imagemagick python xorg-server-xvfb dbus
+            qt6-imageformats poppler-qt6 breeze-icons imagemagick python xorg-server-xvfb dbus xdotool
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -64,6 +64,8 @@ jobs:
           QT_FORCE_STDERR_LOGGING=1 QT_QPA_PLATFORM=offscreen timeout 6 ./target/debug/uqview --markup /tmp/pics/b.jpg 2>&1 | tee -a /tmp/gui.log || true
           QT_FORCE_STDERR_LOGGING=1 QT_QPA_PLATFORM=offscreen timeout 6 ./target/debug/uqview --new-window /tmp/pics/doc.pdf 2>&1 | tee -a /tmp/gui.log || true
           ! grep -E "ReferenceError|TypeError|unavailable|Unable to assign|is not installed|is not a type|Cannot assign" /tmp/gui.log
+      - name: A turned picture is saved, as a copy and over the file
+        run: sh tests/gui/turn.sh target/debug/uqview
       # uQ's uq-speed kit: the window opens fast, rests while idle, and quits.
       - name: Opens fast, rests, quits
         run: python3 scripts/check-uq-speed.py -- target/debug/uqview /tmp/pics/a.png
