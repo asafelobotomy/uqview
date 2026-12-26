@@ -17,7 +17,17 @@ Item {
     readonly property var cfg: backend.configJson !== "" ? JSON.parse(backend.configJson) : ({})
     readonly property int index: backend.index
     readonly property string path: index >= 0 && index < files.length ? files[index] : ""
-    readonly property var info: path !== "" ? JSON.parse(backend.info(path)) : ({})
+    /// Counts rewrites of the picture being shown (a saved turn or mark-up over the file), so
+    /// its details and the view are read again.
+    property int rev: 0
+    readonly property var info: infoOf(path, rev)
+    function infoOf(p, _rev) {
+        return p !== "" ? JSON.parse(backend.info(p)) : ({});
+    }
+    function rewritten() {
+        rev += 1;
+        viewer.reloaded();
+    }
     // A PDF shows in its own view (PdfView) with its own bar.
     readonly property bool isPdf: L.isPdf(path)
     readonly property bool chrome: !fullscreen || reveal.active || L.isInside(Window.activeFocusItem, [bar, strip])
@@ -49,6 +59,27 @@ Item {
     function copyText() {
         if (path !== "" && !isPdf && !viewer.failed && backend.canSetWallpaper)
             backend.copyText(path);
+    }
+    /// Ctrl+S after R or Shift+R: writes the picture turned the way it is shown, as a copy or
+    /// over the file, whichever the setting for marked-up pictures says.
+    function saveTurn() {
+        if (path === "" || isPdf || viewer.turn === 0 || viewer.animated || viewer.failed)
+            return;
+        var r = JSON.parse(backend.saveMarkup(path, L.document([], null, viewer.turn), "save"));
+        if (!r.ok) {
+            toast.show("error", r.error);
+            return;
+        }
+        rewritten();
+        toast.show("ok", "Saved " + L.baseName(r.path) + " turned");
+    }
+    /// uQview's settings are a page of uQ Settings; elsewhere `uqview config` in a terminal.
+    function openSettings() {
+        if (!backend.openSettings())
+            toast.show("ok", "Settings are in uQ Settings. Without uQ: uqview config, in a terminal");
+    }
+    function showKeys() {
+        Window.window.showKeys();
     }
     function startMarkup() {
         if (path !== "" && !isPdf && !viewer.failed)
@@ -116,6 +147,8 @@ Item {
             viewer.rotate(90);
         else if (k === Qt.Key_R && mods === Qt.ShiftModifier)
             viewer.rotate(-90);
+        else if (ev.matches(StandardKey.Save))
+            saveTurn();
         else if (k === Qt.Key_Delete)
             trashCurrent();
         else if (ev.matches(StandardKey.Copy))
@@ -186,6 +219,7 @@ Item {
             visible: !app.marking
             path: app.isPdf ? "" : app.path
             info: app.info
+            rev: app.rev
             nextPath: app.files.length > 1 ? app.files[(app.index + 1) % app.files.length] : ""
             prevPath: app.files.length > 2 ? app.files[(app.index + app.files.length - 1) % app.files.length] : ""
             upscale: app.cfg.upscale_small === true
@@ -331,6 +365,7 @@ Item {
             app.forceActiveFocus();
         }
         onSaved: {
+            app.rewritten();
             app.marking = false;
             app.forceActiveFocus();
         }

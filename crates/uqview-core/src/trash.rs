@@ -141,28 +141,29 @@ fn encode_path(p: &Path) -> String {
     out
 }
 
-/// `YYYY-MM-DDThh:mm:ss` in UTC (the spec asks for local time; file managers accept either).
+/// `YYYY-MM-DDThh:mm:ss` in local time, as the trash spec asks (file managers show it as the
+/// time of deletion, and read it as local).
 fn deletion_date(t: SystemTime) -> String {
     let secs = t
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_secs())
-        .unwrap_or(0) as i64;
-    let (days, rem) = (secs.div_euclid(86_400), secs.rem_euclid(86_400));
-    // Howard Hinnant's civil_from_days.
-    let z = days + 719_468;
-    let era = z.div_euclid(146_097);
-    let doe = z - era * 146_097;
-    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-    let mp = (5 * doy + 2) / 153;
-    let d = doy - (153 * mp + 2) / 5 + 1;
-    let m = if mp < 10 { mp + 3 } else { mp - 9 };
-    let y = yoe + era * 400 + i64::from(m <= 2);
+        .unwrap_or(0) as libc::time_t;
+    // SAFETY: `tm` is plain data that localtime_r fills in; both pointers are valid for the call.
+    let tm = unsafe {
+        let mut tm: libc::tm = std::mem::zeroed();
+        if libc::localtime_r(&secs, &mut tm).is_null() {
+            libc::gmtime_r(&secs, &mut tm);
+        }
+        tm
+    };
     format!(
-        "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}",
-        rem / 3600,
-        rem % 3600 / 60,
-        rem % 60
+        "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
+        tm.tm_year + 1900,
+        tm.tm_mon + 1,
+        tm.tm_mday,
+        tm.tm_hour,
+        tm.tm_min,
+        tm.tm_sec
     )
 }
 
@@ -192,10 +193,31 @@ mod tests {
         assert!(restore(&a).is_err());
     }
 
+    /// The date is the local one: checked in a child process with its own TZ, since the C
+    /// library reads TZ once.
     #[test]
-    fn dates() {
-        assert_eq!(deletion_date(UNIX_EPOCH), "1970-01-01T00:00:00");
-        let t = UNIX_EPOCH + Duration::from_secs(1_795_185_144);
-        assert_eq!(deletion_date(t), "2026-11-20T14:32:24");
+    fn dates_are_local_time() {
+        if let Ok(want) = std::env::var("UQVIEW_TEST_DATE") {
+            let t = UNIX_EPOCH + Duration::from_secs(1_795_185_144);
+            assert_eq!(deletion_date(t), want);
+            return;
+        }
+        for (tz, want) in [
+            ("UTC", "2026-11-20T14:32:24"),
+            ("Europe/Berlin", "2026-11-20T15:32:24"),
+            ("America/New_York", "2026-11-20T09:32:24"),
+        ] {
+            let out = std::process::Command::new(std::env::current_exe().unwrap())
+                .args(["--exact", "trash::tests::dates_are_local_time"])
+                .env("TZ", tz)
+                .env("UQVIEW_TEST_DATE", want)
+                .output()
+                .unwrap();
+            assert!(
+                out.status.success(),
+                "{tz}: {}",
+                String::from_utf8_lossy(&out.stdout)
+            );
+        }
     }
 }

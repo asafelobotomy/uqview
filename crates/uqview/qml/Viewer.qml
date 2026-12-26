@@ -13,6 +13,7 @@ Item {
     property string nextPath: ""
     property string prevPath: ""
     property int turn: 0                 // degrees, a multiple of 90
+    property int rev: 0                  // the AppView's count of rewrites of the file shown
     property bool upscale: false
     property string background: "theme" // theme, black or checker
     // 0 means "fit"; otherwise the scale (1 = 100 %).
@@ -67,6 +68,15 @@ Item {
     function rotate(deg) {
         turn = ((turn + deg) % 360 + 360) % 360;
         fitToView();
+    }
+    /// The file was written again under the same name: read it afresh, as it is now.
+    function reloaded() {
+        turn = 0;
+        fitToView();
+    }
+    /// `path` as a URL. The part after # changes with each rewrite, so no stale copy is shown.
+    function url() {
+        return L.fileUrl(path) + (rev > 0 ? "#" + rev : "");
     }
 
     onPathChanged: {
@@ -134,7 +144,7 @@ Item {
                 id: fast
                 anchors.fill: parent
                 visible: !view.animated && !(full.visible)
-                source: view.animated ? "" : L.fileUrl(view.path)
+                source: view.animated ? "" : view.url()
                 sourceSize: view.screenSize
                 asynchronous: true
                 autoTransform: true
@@ -150,7 +160,7 @@ Item {
                     && (view.iw * view.scale > view.screenSize.width * 1.02 / view.dpr
                         || view.ih * view.scale > view.screenSize.height * 1.02 / view.dpr)
                 visible: needed && status === Image.Ready
-                source: needed ? L.fileUrl(view.path) : ""
+                source: needed ? view.url() : ""
                 asynchronous: true
                 autoTransform: true
                 cache: false
@@ -162,7 +172,7 @@ Item {
                 id: anim
                 anchors.fill: parent
                 visible: view.animated
-                source: view.animated ? L.fileUrl(view.path) : ""
+                source: view.animated ? view.url() : ""
                 asynchronous: true
                 cache: false
                 playing: visible

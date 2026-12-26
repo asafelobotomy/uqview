@@ -219,8 +219,9 @@ function cropFrom(m, iw, ih) {
 }
 
 // What's sent to the renderer.
-function document(marks, crop) {
-    return JSON.stringify({ marks: marks, crop: crop || null });
+// `turn`: degrees the saved picture is turned by, a multiple of 90 (after the crop).
+function document(marks, crop, turn) {
+    return JSON.stringify({ marks: marks, crop: crop || null, turn: turn || 0 });
 }
 
 function r1(v) {

@@ -64,6 +64,16 @@ Rectangle {
         IconButton { iconName: "zoom-in"; tip: "Zoom in"; shortcut: "+"; enabled: app.path !== ""; onClicked: viewer.zoomStep(1) }
         IconButton { iconName: "object-rotate-left"; tip: "Rotate left"; shortcut: "Shift+R"; enabled: app.path !== ""; onClicked: viewer.rotate(-90) }
         IconButton { iconName: "object-rotate-right"; tip: "Rotate right"; shortcut: "R"; enabled: app.path !== ""; onClicked: viewer.rotate(90) }
+        // Turning only changes the view; this writes it to the file (or a copy, as set).
+        IconButton {
+            iconName: "document-save"
+            text: "Save"
+            showText: true
+            tip: "Save the picture turned this way"
+            shortcut: "Ctrl+S"
+            visible: viewer.turn !== 0 && !viewer.animated && !viewer.failed
+            onClicked: app.saveTurn()
+        }
         Rectangle { width: 1; height: 22; color: Theme.border; Layout.leftMargin: 6; Layout.rightMargin: 6 }
         IconButton {
             iconName: "document-edit"
@@ -129,6 +139,9 @@ Rectangle {
                     checked: app.cfg.show_thumbnails !== false
                     onTriggered: app.backend.configSet("show_thumbnails", checked ? "on" : "off")
                 }
+                QQC2.MenuSeparator {}
+                UqMenuItem { text: "Settings… (Ctrl+,)"; onTriggered: app.openSettings() }
+                UqMenuItem { text: "Keyboard shortcuts (F1)"; onTriggered: app.showKeys() }
             }
         }
     }

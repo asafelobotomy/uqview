@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 — 2026-12-26
+
+- **A turned picture can be saved.** After R or Shift+R, a **Save** button shows in the bar, and Ctrl+S does the same. It writes a copy beside the picture, or over it, whichever "Save marked-up pictures as" says in the settings. Before, a turn only lasted until the next picture. Animated pictures are left alone.
+- **A picture saved over itself is shown as it is now.** After a mark-up or a turn was saved over the file, the view could keep the old picture and its old size.
+- **The trash shows the right time.** A picture deleted here was stamped in world time (UTC), so file managers showed it hours off. It is local time now, as the trash's rules ask.
+- **A list of keyboard shortcuts.** F1, or More › Keyboard shortcuts.
+- **Ctrl+comma opens the settings**, uQview's page in uQ Settings. More › Settings… does the same.
+
 ## 0.7.0 — 2026-12-23
 
 - **Every button can be reached with the keyboard.** Tab goes through the toolbar, Mark up's tools and the buttons over a PDF, and a ring shows where you are. Enter or Space presses one; Escape, or a click on the picture, gives it the keyboard back. In full screen the bar stays in sight while you are on it.

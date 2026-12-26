@@ -75,7 +75,8 @@ test("marks", () => {
   assert.equal(L.toolByKey("?"), "");
   assert.deepEqual(L.cropFrom({ x1: 90, y1: 80, x2: -5, y2: 5 }, 100, 100), { x: 0, y: 5, w: 90, h: 75 });
   assert.equal(L.cropFrom({ x1: 1, y1: 1, x2: 2, y2: 2 }, 100, 100), null);
-  assert.deepEqual(JSON.parse(L.document([], null)), { marks: [], crop: null });
+  assert.deepEqual(JSON.parse(L.document([], null)), { marks: [], crop: null, turn: 0 });
+  assert.deepEqual(JSON.parse(L.document([], null, 270)), { marks: [], crop: null, turn: 270 });
 });
 
 test("tabs: which tab shows after one closes", () => {

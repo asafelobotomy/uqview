@@ -133,6 +133,10 @@ rust::String uqview_render_markup(rust::Str src, rust::Str marks, rust::Str dst,
         if (c.width() >= 1 && c.height() >= 1)
             out = out.copy(c);
     }
+    // A quarter or half turn made in the viewer (R, Shift+R), saved into the pixels.
+    const int turn = ((doc.value(QStringLiteral("turn")).toInt() % 360) + 360) % 360;
+    if (turn == 90 || turn == 180 || turn == 270)
+        out = out.transformed(QTransform().rotate(turn));
     const QString target = qs(dst);
     if (!target.isEmpty()) {
         const QString suffix = QFileInfo(target).suffix().toLower();
