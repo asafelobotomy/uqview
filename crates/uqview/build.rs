@@ -14,6 +14,7 @@ fn main() {
         "qml/Toast.qml",
         "qml/IconButton.qml",
         "qml/KeysHelp.qml",
+        "qml/PrintJob.qml",
         "qml/logic.js",
         "qml/PdfView.qml",
         "qml/PdfBar.qml",
@@ -48,6 +49,7 @@ fn main() {
         .qt_module("Quick")
         .qt_module("QuickControls2")
         .qt_module("Network")
+        .qt_module("DBus")
         .files(["src/backend.rs", "src/app.rs"])
         .cpp_file("cpp/app.cpp")
         .cpp_file("cpp/paint.cpp")
@@ -57,5 +59,9 @@ fn main() {
         .cpp_file("cpp/pdf.h")
         .cpp_file("cpp/pdf.cpp")
         .cpp_file("cpp/pdfpage.cpp")
+        .cpp_file("cpp/portalprint.h")
+        .cpp_file("cpp/portalprint.cpp")
+        .cpp_file("cpp/printer.h")
+        .cpp_file("cpp/printer.cpp")
         .build();
 }

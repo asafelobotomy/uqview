@@ -41,6 +41,7 @@ Item {
     signal quitRequested()
     signal stepRequested(int dir)
     signal trashRequested()
+    signal printRequested()
     signal showInFolder()
     signal notice(string kind, string text)
 
@@ -72,9 +73,7 @@ Item {
         flick.contentY = Math.max(0, Math.min(flick.contentY + dy, flick.contentHeight - flick.height));
     }
     function find(text, matchCase) {
-        searched = false;
-        hits = [];
-        hit = -1;
+        clearFind();
         doc.search(text, matchCase);
     }
     function clearFind() {

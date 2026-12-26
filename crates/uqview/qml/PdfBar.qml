@@ -140,6 +140,7 @@ Rectangle {
             enabled: bar.ready
             onClicked: bar.findRequested()
         }
+        IconButton { iconName: "document-print"; tip: "Print"; shortcut: "Ctrl+P"; enabled: bar.ready; onClicked: bar.view.printRequested() }
         IconButton { iconName: "user-trash"; tip: "Move to the trash"; shortcut: "Del"; onClicked: bar.view.trashRequested() }
         IconButton {
             iconName: "application-menu"

@@ -101,6 +101,7 @@ Rectangle {
             enabled: app.path !== "" && !viewer.failed
             onClicked: app.copyText()
         }
+        IconButton { iconName: "document-print"; tip: "Print"; shortcut: "Ctrl+P"; enabled: app.path !== "" && !viewer.failed && !app.printJob.busy; onClicked: app.printJob.run(app.path, null, viewer.turn) }
         IconButton { iconName: "user-trash"; tip: "Move to the trash"; shortcut: "Del"; enabled: app.path !== ""; onClicked: app.trashCurrent() }
         IconButton { iconName: "documentinfo"; tip: "Details"; shortcut: "I"; checkable: true; checked: app.showInfo; onClicked: app.showInfo = !app.showInfo }
         IconButton {

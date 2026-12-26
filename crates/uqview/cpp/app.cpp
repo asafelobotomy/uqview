@@ -1,6 +1,7 @@
 #include "uqview/cpp/app.h"
 #include "uqview/cpp/instance.h"
 #include "uqview/cpp/markupcanvas.h"
+#include "uqview/cpp/printer.h"
 #include "uqview/cpp/paint.h"
 #include "uqview/cpp/pdf.h"
 
@@ -177,6 +178,7 @@ void uqview_register_types()
 {
     qmlRegisterType<MarkupCanvas>("org.uqview.paint", 1, 0, "MarkupCanvas");
     uqview::registerPdfTypes();
+    uqview::registerPrintTypes();
     qmlRegisterSingletonInstance("org.uqview.instance", 1, 0, "Instance", Instance::get());
 }
 

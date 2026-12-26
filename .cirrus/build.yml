@@ -50,7 +50,7 @@ steps:
       - |
         # Install the toolchain and Qt 6
         pacman -Syu --noconfirm --needed git rust clang base-devel qt6-base qt6-declarative qt6-svg \
-          qt6-imageformats poppler-qt6 breeze-icons imagemagick python xorg-server-xvfb dbus xdotool
+          qt6-imageformats poppler-qt6 breeze-icons imagemagick python python-gobject poppler xorg-server-xvfb dbus xdotool
       - cargo clippy -p uqview --all-targets -- -D warnings
       - cargo test -p uqview
       - |
@@ -65,6 +65,7 @@ steps:
         QT_FORCE_STDERR_LOGGING=1 QT_QPA_PLATFORM=offscreen timeout 6 ./target/debug/uqview --new-window /tmp/pics/doc.pdf 2>&1 | tee -a /tmp/gui.log || true
         ! grep -E "ReferenceError|TypeError|unavailable|Unable to assign|is not installed|is not a type|Cannot assign" /tmp/gui.log
       - sh tests/gui/turn.sh target/debug/uqview
+      - sh tests/gui/print.sh target/debug/uqview
       - python3 scripts/check-uq-speed.py -- target/debug/uqview /tmp/pics/a.png
       - |
         # The command line answers

@@ -64,6 +64,7 @@ QQC2.Popup {
             ["Shift+F10", "The page's menu"]] },
         { title: "Window", rows: [
             ["Ctrl+O", "Open"],
+            ["Ctrl+P", "Print the picture or the PDF"],
             ["Ctrl+W", "Close the tab"],
             ["Ctrl+Tab  Ctrl+Shift+Tab", "Next and previous tab"],
             ["F11", "Full screen"],
