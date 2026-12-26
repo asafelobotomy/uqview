@@ -10,6 +10,7 @@ license=('GPL-3.0-or-later')
 depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-imageformats' 'kimageformats' 'poppler-qt6' 'xdg-utils' 'gcc-libs' 'glibc')
 makedepends=('cargo' 'clang' 'pkgconf')
 optdepends=('uq: Set as wallpaper, the uQ theme and the uQview page in uQ Settings'
+            'xdg-desktop-portal: Print (on uQ, uQportal shows the print window)'
             'qt6-wayland: native Wayland window'
             'glib2: move pictures on other drives to their trash (gio)')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")

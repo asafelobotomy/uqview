@@ -30,6 +30,7 @@ Item {
     }
     // A PDF shows in its own view (PdfView) with its own bar.
     readonly property bool isPdf: L.isPdf(path)
+    readonly property alias printJob: printJob
     readonly property bool chrome: !fullscreen || reveal.active || L.isInside(Window.activeFocusItem, [bar, strip])
     // Mark up is open with marks not yet saved: closing this tab or the window asks first.
     readonly property bool unsaved: marking && markup.dirty
@@ -119,6 +120,11 @@ Item {
         // Esc on a toolbar button gives the keyboard back to the picture first.
         if (ev.key === Qt.Key_Escape && !activeFocus) {
             forceActiveFocus();
+            ev.accepted = true;
+            return;
+        }
+        if (ev.matches(StandardKey.Print)) {
+            printJob.run(path, isPdf && pdf.item ? pdf.item.doc : null, viewer.turn);
             ev.accepted = true;
             return;
         }
@@ -348,10 +354,13 @@ Item {
             onStepRequested: function (dir) { app.go(dir); }
             onPageClicked: app.forceActiveFocus()
             onTrashRequested: app.trashCurrent()
+            onPrintRequested: printJob.run(app.path, doc, 0)
             onShowInFolder: app.backend.showInFolder(app.path)
             onNotice: function (kind, text) { toast.show(kind, text); }
         }
     }
+
+    PrintJob { id: printJob; onMessage: function (kind, text) { toast.show(kind, text); } }
 
     Markup {
         id: markup

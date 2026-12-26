@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 — 2026-12-26
+
+- **Print.** Ctrl+P, or the printer button in the bar, opens the desktop's print window (on uQ, uQportal's): choose the printer, the paper, which way up and, for a PDF, which pages. A picture goes on one page, as large as fits and turned the way you see it; a small picture stays its screen size instead of being blown up. A PDF goes to the printer as it is, so its text stays sharp; when you ask for some pages only, or the PDF needed its password, those pages are drawn at 300 dots to the inch. With no printer set up, the print window prints to a PDF file.
+- CI: `tests/gui/print.sh` prints a picture and a PDF with a stand-in print window and checks the pages, the paper and that Cancel prints nothing.
+
 ## 0.8.0 — 2026-12-26
 
 - **A turned picture can be saved.** After R or Shift+R, a **Save** button shows in the bar, and Ctrl+S does the same. It writes a copy beside the picture, or over it, whichever "Save marked-up pictures as" says in the settings. Before, a turn only lasted until the next picture. Animated pictures are left alone.
