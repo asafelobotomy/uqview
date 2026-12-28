@@ -27,7 +27,7 @@ wait_for() { # seconds, description, command...
 }
 is_size() { [ "$(size "$1")" = "$2" ]; }
 
-Xvfb :93 -screen 0 1280x800x24 >/dev/null 2>&1 &
+Xvfb :93 -noreset -screen 0 1280x800x24 >/dev/null 2>&1 &
 sleep 1
 
 # 1. A turned copy; the picture itself stays as it was.
