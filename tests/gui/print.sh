@@ -45,7 +45,7 @@ open_and_print() { # file, log
     xdotool key ctrl+p
 }
 
-Xvfb :94 -screen 0 1280x800x24 >/dev/null 2>&1 &
+Xvfb :94 -noreset -screen 0 1280x800x24 >/dev/null 2>&1 &
 sleep 1
 echo '{}' > "$work/answer.json"
 python3 "$here/fake-print-portal.py" "$work/out" "$work/answer.json" &
