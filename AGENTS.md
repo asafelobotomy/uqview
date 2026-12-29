@@ -10,7 +10,8 @@
 
 Rules: keep `uqview-core` pure (no Qt, no processes); the window starts fast, so no Kirigami;
 marks are stored in picture pixels and drawn by `cpp/paint.cpp` only; keep every file within 400
-lines of code (`scripts/check-loc.sh`). Never touch a poppler document from two threads at once.
+lines of code (`scripts/check-loc.sh`). Never open a picture on the window's thread before `details` has come (an open can block for minutes:
+`tests/gui/held.sh`). Never touch a poppler document from two threads at once.
 Verify: `cargo fmt --all --check && cargo clippy --all-targets -- -D warnings && cargo test`,
 `node --test tests/*/*.test.mjs`, and on Arch `cargo clippy -p uqview -- -D warnings` (needs
 `poppler-qt6`) and `sh tests/gui/turn.sh target/debug/uqview` (Xvfb, xdotool). A new key goes in

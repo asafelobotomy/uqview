@@ -24,6 +24,10 @@
 #include <QUrl>
 #include <QtQml/qqml.h>
 
+#include <chrono>
+#include <thread>
+#include <unistd.h>
+
 namespace {
 QString qs(rust::Str s)
 {
@@ -172,6 +176,21 @@ rust::String uqview_render_markup(rust::Str src, rust::Str marks, rust::Str dst,
         QGuiApplication::clipboard()->setMimeData(mime);
     }
     return rust::String();
+}
+
+// Qt waits for its picture reader before the app ends. A file held back (a virus scan, a dead
+// network drive) kept uqview running without a window, where it took the next picture to open
+// and showed nothing. So once the last window is closed: stop answering, and end soon regardless.
+void uqview_end_with_last_window()
+{
+    QObject::connect(qApp, &QGuiApplication::lastWindowClosed, qApp, [] {
+        if (auto *server = qApp->findChild<QLocalServer *>(QString(), Qt::FindDirectChildrenOnly))
+            server->close();
+        std::thread([] {
+            std::this_thread::sleep_for(std::chrono::seconds(2));
+            _exit(0);
+        }).detach();
+    });
 }
 
 void uqview_register_types()

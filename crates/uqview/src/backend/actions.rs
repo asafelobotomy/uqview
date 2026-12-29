@@ -52,6 +52,28 @@ fn read_text(path: &str) -> Result<(), String> {
     })
 }
 
+/// A picture's details as JSON. Opens the file, so never on the window's thread.
+fn details_of(p: &Path) -> String {
+    // A PDF's pages and details come from its PdfDocument in the window.
+    let mut v: serde_json::Value = if folder::is_pdf(p) {
+        json!({ "format": "PDF", "document": true })
+    } else {
+        serde_json::from_str(&ffi::uqview_image_info(&p.to_string_lossy()))
+            .unwrap_or_else(|_| json!({}))
+    };
+    if let Ok(meta) = std::fs::metadata(p) {
+        v["size"] = json!(folder::human_size(meta.len()));
+        if let Ok(m) = meta.modified()
+            && let Ok(d) = m.duration_since(std::time::UNIX_EPOCH)
+        {
+            v["modified"] = json!(d.as_millis() as u64);
+        }
+    }
+    v["name"] = json!(display_name(p));
+    v["folder"] = json!(p.parent().map(|d| d.to_string_lossy().into_owned()));
+    v.to_string()
+}
+
 impl Backend {
     pub(crate) fn trash(mut self: Pin<&mut Self>, path: &QString) {
         let p = path_of(path);
@@ -196,26 +218,14 @@ impl Backend {
         });
     }
 
-    pub(crate) fn info(&self, path: &QString) -> QString {
+    pub(crate) fn read_details(self: Pin<&mut Self>, path: &QString, rev: i32) {
         let p = path_of(path);
-        // A PDF's pages and details come from its PdfDocument in the window.
-        let mut v: serde_json::Value = if folder::is_pdf(&p) {
-            json!({ "format": "PDF", "document": true })
-        } else {
-            serde_json::from_str(&ffi::uqview_image_info(&p.to_string_lossy()))
-                .unwrap_or_else(|_| json!({}))
-        };
-        if let Ok(meta) = std::fs::metadata(&p) {
-            v["size"] = json!(folder::human_size(meta.len()));
-            if let Ok(m) = meta.modified()
-                && let Ok(d) = m.duration_since(std::time::UNIX_EPOCH)
-            {
-                v["modified"] = json!(d.as_millis() as u64);
-            }
-        }
-        v["name"] = json!(display_name(&p));
-        v["folder"] = json!(p.parent().map(|d| d.to_string_lossy().into_owned()));
-        QString::from(&v.to_string())
+        let qt = self.qt_thread();
+        std::thread::spawn(move || {
+            let info = details_of(&p);
+            let path = p.to_string_lossy().into_owned();
+            let _ = qt.queue(move |b| b.details(QString::from(&path), rev, QString::from(&info)));
+        });
     }
 
     pub(crate) fn save_markup(

@@ -68,6 +68,8 @@ jobs:
         run: sh tests/gui/turn.sh target/debug/uqview
       - name: Print sends a picture and a PDF to the print window, laid out for its choice
         run: sh tests/gui/print.sh target/debug/uqview
+      - name: A picture held back (a virus scan, a slow drive) never freezes the window
+        run: sh tests/gui/held.sh target/debug/uqview
       # uQ's uq-speed kit: the window opens fast, rests while idle, and quits.
       - name: Opens fast, rests, quits
         run: python3 scripts/check-uq-speed.py -- target/debug/uqview /tmp/pics/a.png

@@ -16,6 +16,7 @@ rust::String uqview_render_markup(rust::Str src, rust::Str marks, rust::Str dst,
 // Make MarkupCanvas available to QML as org.uqview.paint 1.0, and PdfDocument and PdfPage as
 // org.uqview.pdf 1.0.
 void uqview_register_types();
+void uqview_end_with_last_window();
 // Use uQ's icon theme (from its tokens) when it names one that's installed.
 void uqview_set_icon_theme(rust::Str name);
 // One window per session: hands `request` ({"paths": [absolute...], "markup": bool} as JSON) to
