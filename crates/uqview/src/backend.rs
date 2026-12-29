@@ -72,9 +72,10 @@ pub mod qobject {
         /// (`uqctl read`), which shows what it found.
         #[qinvokable]
         fn copy_text(self: Pin<&mut Backend>, path: &QString);
-        /// `{width, height, format, frames, animated, size, modified}` (or `{error}`) as JSON.
+        /// Read a picture's details off the window's thread; `details` brings them. Opening a
+        /// file can take long (a virus scan of a new download, a sleeping or network drive).
         #[qinvokable]
-        fn info(self: &Backend, path: &QString) -> QString;
+        fn read_details(self: Pin<&mut Backend>, path: &QString, rev: i32);
         /// Save a mark-up. `mode`: "save" (as the settings say), "copy", "overwrite" or
         /// "clipboard". Answers `{ok, path, error}` as JSON.
         #[qinvokable]
@@ -95,6 +96,10 @@ pub mod qobject {
         /// `kind` is "ok", "error" or "trashed" (the last offers Undo).
         #[qsignal]
         fn notice(self: Pin<&mut Backend>, kind: QString, text: QString);
+        /// `{width, height, format, frames, animated, size, modified}` (or `{error}`) as JSON,
+        /// for the path and count `read_details` was given.
+        #[qsignal]
+        fn details(self: Pin<&mut Backend>, path: QString, rev: i32, info: QString);
     }
 
     impl cxx_qt::Threading for Backend {}

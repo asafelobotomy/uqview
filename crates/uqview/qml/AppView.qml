@@ -20,13 +20,22 @@ Item {
     /// Counts rewrites of the picture being shown (a saved turn or mark-up over the file), so
     /// its details and the view are read again.
     property int rev: 0
-    readonly property var info: infoOf(path, rev)
-    function infoOf(p, _rev) {
-        return p !== "" ? JSON.parse(backend.info(p)) : ({});
+    /// Reads each picture's details off the window's thread (Reader.qml); the view shows the
+    /// picture whose details have come.
+    readonly property var info: reader.info
+    Reader {
+        id: reader
+        backend: app.backend
+        path: app.path
+        rev: app.rev
+        isPdf: app.isPdf
+        drawing: viewer.loading
+        onReadAgain: viewer.reloaded()
+        onMarkupReady: app.startMarkup()
     }
     function rewritten() {
         rev += 1;
-        viewer.reloaded();
+        reader.read();
     }
     // A PDF shows in its own view (PdfView) with its own bar.
     readonly property bool isPdf: L.isPdf(path)
@@ -83,7 +92,8 @@ Item {
         Window.window.showKeys();
     }
     function startMarkup() {
-        if (path !== "" && !isPdf && !viewer.failed)
+        reader.markupWanted = reader.reading;
+        if (path !== "" && !isPdf && !reader.reading && !viewer.failed)
             marking = true;
     }
     // Save the marks as Mark up's Save would; true when they were saved (Mark up then closes).
@@ -223,9 +233,9 @@ Item {
             // Under Mark up it neither takes the pointer nor needs to draw.
             enabled: !app.marking
             visible: !app.marking
-            path: app.isPdf ? "" : app.path
+            path: app.isPdf ? "" : reader.readPath
             info: app.info
-            rev: app.rev
+            rev: reader.readRev
             nextPath: app.files.length > 1 ? app.files[(app.index + 1) % app.files.length] : ""
             prevPath: app.files.length > 2 ? app.files[(app.index + app.files.length - 1) % app.files.length] : ""
             upscale: app.cfg.upscale_small === true
@@ -306,10 +316,10 @@ Item {
         }
         QQC2.BusyIndicator {
             anchors.centerIn: parent
-            running: viewer.loading
+            running: reader.reading ? viewer.path === "" : viewer.loading
             visible: running
         }
-
+        WaitNote { anchors.centerIn: parent; anchors.verticalCenterOffset: 48; visible: reader.slow }
     }
 
     Strip {

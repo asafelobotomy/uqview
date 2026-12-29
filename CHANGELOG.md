@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.1 — 2026-12-29
+
+- **A picture that can't be read yet no longer freezes the window.** With oysterAV's real-time protection, a new download is checked for viruses when it is opened, and uQview stood still until that was done: no window, or an open window that stopped answering. The file is now read in the background. The window works meanwhile, says what it is waiting for, and shows the picture as soon as it can.
+- **Closing the window always ends uQview.** Closed while a picture was still held back, it kept running without a window, took the next picture you opened and showed nothing.
+- CI: `tests/gui/held.sh` holds a picture's file back and checks both.
+
 ## 0.9.0 — 2026-12-26
 
 - **Print.** Ctrl+P, or the printer button in the bar, opens the desktop's print window (on uQ, uQportal's): choose the printer, the paper, which way up and, for a PDF, which pages. A picture goes on one page, as large as fits and turned the way you see it; a small picture stays its screen size instead of being blown up. A PDF goes to the printer as it is, so its text stays sharp; when you ask for some pages only, or the PDF needed its password, those pages are drawn at 300 dots to the inch. With no printer set up, the print window prints to a PDF file.

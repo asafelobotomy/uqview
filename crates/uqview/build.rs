@@ -8,6 +8,8 @@ fn main() {
         "qml/AppView.qml",
         "qml/TopBar.qml",
         "qml/Viewer.qml",
+        "qml/Reader.qml",
+        "qml/WaitNote.qml",
         "qml/Markup.qml",
         "qml/Strip.qml",
         "qml/InfoPanel.qml",

@@ -179,6 +179,7 @@ fn window(forward: Option<String>) {
         tracing::error!("[UQVIEW-001] the window couldn't be created (is Qt Quick installed?)");
         std::process::exit(4);
     }
+    app::ffi::uqview_end_with_last_window();
     if let Some(app) = app.as_mut() {
         app.exec();
     }
